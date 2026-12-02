@@ -51,6 +51,12 @@
     <symbol id="i-pause" viewBox="0 0 24 24">
       <path d="M9 5v14m6-14v14"/>
     </symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24">
+      <path d="M14 4h6v6m0-6-6 6M4 14v6h6m-6 0 6-6"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="m6 6 12 12M18 6 6 18"/>
+    </symbol>
   </svg>
 
   <a class="skip" href="#main" tabindex="0">К содержанию</a>
@@ -159,19 +165,59 @@
           <div class="feature-grid">
             <article class="feature">
               <h3>Сводный ТЭП<br> в Excel</h3>
-              <img class="feature-media" src="assets/ifc-tep.webp" alt="Модель здания, квартиры на всех этажах окрашены по зонам ТЭП" width="800" height="600" loading="lazy">
+              <div class="feature-media feature-report">
+                <svg class="feature-ink" viewBox="0 0 260 105" aria-hidden="true">
+                  <path d="m112 68 67-38 63 30-67 39z" class="iso-guide"/>
+                  <path d="m154 70 52-30 29 14-54 31z" class="iso-side"/>
+                  <path d="m154 70 27 15v7l-27-14zM181 85l54-31v7l-54 31z" class="iso-outline"/>
+                </svg>
+                <a class="feature-capture capture" href="assets/shot-tep.webp" data-capture="Дашборд ТЭП в Coordinator" aria-label="Открыть скриншот дашборда ТЭП">
+                  <img src="assets/shot-tep.webp" alt="Дашборд ТЭП Coordinator со сводной таблицей и кнопкой Excel" width="1528" height="512" loading="lazy">
+                  <span class="zoom"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
+                </a>
+              </div>
             </article>
             <article class="feature">
               <h3>Проверка<br> комплекта</h3>
-              <img class="feature-media" src="assets/ifc-check.webp" alt="Модель здания, три элемента с ошибками выделены оранжевым" width="800" height="600" loading="lazy">
+              <div class="feature-media feature-check">
+                <svg class="feature-ink" viewBox="0 0 260 105" aria-hidden="true">
+                  <path d="m129 62 65-39 52 25-65 39z" class="iso-guide"/>
+                  <path d="m154 58 40-23 32 15-39 24z" class="iso-side"/>
+                  <path d="m180 53 9 5 19-11" class="iso-signal"/>
+                  <path d="M154 64v13m72-19v13M187 80v13" class="iso-guide"/>
+                </svg>
+                <a class="feature-capture capture" href="assets/shot-repaired.webp" data-capture="Проверка ТЭП после восстановления" aria-label="Открыть скриншот проверки ТЭП после восстановления">
+                  <img src="assets/shot-repaired.webp" alt="В панели Coordinator после восстановления показано 0 критических ошибок ТЭП" width="870" height="108" loading="lazy">
+                  <span class="zoom"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
+                </a>
+              </div>
             </article>
             <article class="feature">
               <h3>Две IFC<br> в одну</h3>
-              <img class="feature-media" src="assets/ifc-merge.webp" alt="Архитектурная и конструктивная модели совмещены в одном IFC" width="800" height="600" loading="lazy">
+              <div class="feature-media feature-merge" aria-hidden="true">
+                <svg class="feature-ink" viewBox="0 0 260 105">
+                  <path d="m13 70 55-28 56 28-55 27zm136 0 49-29 51 23-48 29z" class="iso-guide"/>
+                  <path d="m19 51 38-22 35 17v11L55 78 19 61zm0 0 36 16 37-21m-37 21v11" class="iso-side"/>
+                  <path d="m65 63 26-16 31 14v12L95 89 65 75zm0 0 30 15 27-17m-27 17v11" class="iso-face"/>
+                  <path d="M129 61h28m-6-6 6 6-6 6" class="iso-signal"/>
+                  <path d="m167 62 39-24 34 15v13l-39 24-34-15zm0 0 34 16 39-25m-39 25v12" class="iso-face"/>
+                  <path d="m167 49 39-24 34 15v13l-39 24-34-15zm0 0 34 16 39-25m-39 25v12" class="iso-side"/>
+                  <path d="m189 40 34 16m-19-25 34 16m-55 8 39-23" class="iso-outline"/>
+                </svg>
+              </div>
             </article>
             <article class="feature">
               <h3>Подключите<br> своего агента</h3>
-              <img class="feature-media" src="assets/ifc-agent.webp" alt="Модель здания, по запросу агента выделены все окна главного фасада" width="800" height="600" loading="lazy">
+              <div class="feature-media feature-mcp">
+                <svg class="feature-ink" viewBox="0 0 260 105" aria-hidden="true">
+                  <path d="m112 59 63-37 70 31-64 38zm12 11 57 26 64-38" class="iso-guide"/>
+                  <path d="m148 58 38-23 47 20-38 23z" class="iso-side"/>
+                  <path d="M185 53v-9h18m0-11h22l12 6" class="iso-outline"/>
+                  <circle cx="204" cy="44" r="3" class="iso-face"/>
+                  <circle cx="237" cy="39" r="3" class="iso-face"/>
+                </svg>
+                <div class="prompt"><span class="prompt-label">Пример запроса</span><p><span aria-hidden="true">›</span> «Найди ошибки IDS в АР»</p></div>
+              </div>
             </article>
           </div>
         </div>
@@ -202,5 +248,16 @@
       </div>
     </div>
   </footer>
+  <dialog class="lightbox" aria-labelledby="capture-title">
+    <div class="lightbox-bar">
+      <h2 id="capture-title">Скриншот Coordinator</h2>
+      <form method="dialog">
+        <button class="lightbox-close" aria-label="Закрыть скриншот" autofocus>
+          <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </form>
+    </div>
+    <img alt="">
+  </dialog>
 </body>
 </html>

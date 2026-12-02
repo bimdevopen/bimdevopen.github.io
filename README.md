@@ -15,11 +15,11 @@ site/                     ← исходники страницы
   hero.svg                ← маскот в каске
   product.mjs             ← платформа и контакты (Telegram)
   downloads.js            ← в браузере подставляет свежую версию из GitHub
-  assets/                 ← шрифты, каска, рендеры здания ifc-*.webp
+  assets/                 ← шрифты, каска, скриншоты, рендеры ifc-before/after.webp
 scripts/update_downloads.py ← пишет site/downloads.json из GitHub Releases
 scripts/build.mjs         ← собирает dist/ (версия и ссылка — из downloads.json)
 scripts/preview.mjs       ← локальный просмотр: npm run preview → http://127.0.0.1:4177/
-tools/render-studio.html  ← сцены для рендеров ifc-*.webp (three.js)
+tools/render-studio.html  ← сцена для рендеров «до/после» (three.js)
 .github/workflows/pages.yml ← сборка и публикация
 ```
 
@@ -33,7 +33,7 @@ tools/render-studio.html  ← сцены для рендеров ifc-*.webp (thr
 
 ## Рендеры здания
 
-Картинки в «Как работает» и «Возможностях» — рендеры условного здания в стиле вьюпорта Coordinator. Чтобы перерисовать: положить рядом с `tools/render-studio.html` папку `three/` (файлы `three.module.js`, `three.core.js` и `lines/` из `app/static/vendor/three` Coordinator), открыть через локальный сервер `render-studio.html?s=before&w=1080&h=620` (сцены `before`, `after` 1080×620; `tep`, `check`, `merge`, `agent` 800×600) и сохранить снимок в `site/assets/ifc-<сцена>.webp`.
+Картинки «До» и «После» в блоке «Как работает» — рендеры условного здания в стиле вьюпорта Coordinator. Чтобы перерисовать: положить рядом с `tools/render-studio.html` папку `three/` (файлы `three.module.js`, `three.core.js` и `lines/` из `app/static/vendor/three` Coordinator), открыть через локальный сервер `render-studio.html?s=before&w=1080&h=620` (сцены `before` и `after`, 1080×620) и сохранить снимок в `site/assets/ifc-<сцена>.webp`.
 
 ## Позже
 

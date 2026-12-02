@@ -16,6 +16,45 @@ theme.addEventListener('click', () => {
   }
 });
 
+const dialog = document.querySelector('.lightbox');
+const dialogImage = dialog.querySelector('img');
+const dialogTitle = dialog.querySelector('h2');
+const closeButton = dialog.querySelector('button');
+if (dialog.showModal) {
+  let outsideDown = false;
+  const outsideImage = target => target === dialog || !target.closest('img, button, form');
+  dialog.addEventListener('pointerdown', event => {
+    outsideDown = event.isPrimary && event.button === 0 && outsideImage(event.target);
+  });
+  dialog.addEventListener('pointercancel', () => { outsideDown = false; });
+  dialog.addEventListener('close', () => { outsideDown = false; });
+  dialog.addEventListener('click', event => {
+    if (outsideDown && outsideImage(event.target) && event.detail > 0) dialog.close();
+    outsideDown = false;
+  });
+
+  document.querySelectorAll('a[data-capture]').forEach(link => {
+    link.tabIndex = 0;
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', event => {
+      if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      dialogTitle.textContent = link.dataset.capture;
+      dialogImage.alt = link.querySelector('img').alt;
+      dialogImage.src = link.href;
+      link.focus({ preventScroll: true });
+      dialog.showModal();
+    });
+  });
+
+  dialog.addEventListener('keydown', event => {
+    if (event.key === 'Tab') {
+      event.preventDefault();
+      closeButton.focus();
+    }
+  });
+}
+
 const hero = document.querySelector('.hero');
 const title = hero.querySelector('.hero-selection');
 const selection = mountIfcSelection({
