@@ -15,11 +15,13 @@ site/                     ← исходники страницы
   hero.svg                ← маскот в каске
   product.mjs             ← платформа и контакты (Telegram)
   downloads.js            ← в браузере подставляет свежую версию из GitHub
-  assets/                 ← шрифты, каска, скриншоты, рендеры ifc-before/after.webp
+  room-before.svg, room-after.svg ← слой помещения с анимацией поверх рендера
+  assets/                 ← шрифты, каска, скриншоты, рендер здания ifc-building.webp
 scripts/update_downloads.py ← пишет site/downloads.json из GitHub Releases
 scripts/build.mjs         ← собирает dist/ (версия и ссылка — из downloads.json)
 scripts/preview.mjs       ← локальный просмотр: npm run preview → http://127.0.0.1:4177/
-tools/render-studio.html  ← сцена для рендеров «до/после» (three.js)
+tools/render-studio.html  ← сцена рендера здания (three.js)
+tools/room_overlay.py     ← слои помещения из tools/room.json
 .github/workflows/pages.yml ← сборка и публикация
 ```
 
@@ -31,9 +33,11 @@ tools/render-studio.html  ← сцена для рендеров «до/посл
 
 Кнопки скачивания размечены `data-dl="coordinator"`, номер версии — `data-dl-text="coordinator.version"`. При правке вёрстки эти атрибуты нужно сохранить.
 
-## Рендеры здания
+## Схема «до/после»
 
-Картинки «До» и «После» в блоке «Как работает» — рендеры условного здания в стиле вьюпорта Coordinator. Чтобы перерисовать: положить рядом с `tools/render-studio.html` папку `three/` (файлы `three.module.js`, `three.core.js` и `lines/` из `app/static/vendor/three` Coordinator), открыть через локальный сервер `render-studio.html?s=before&w=1080&h=620` (сцены `before` и `after`, 1080×620) и сохранить снимок в `site/assets/ifc-<сцена>.webp`.
+Под схемой — один рендер здания в два этажа в стиле вьюпорта Coordinator (`assets/ifc-building.webp`). Помещение поверх — векторный слой (`site/room-*.svg`) с анимацией из исходных схем: бегущий штрих по контуру «до», заливка и подъём света «после».
+
+Перерисовать: положить рядом с `tools/render-studio.html` папку `three/` (`three.module.js`, `three.core.js` и `lines/` из `app/static/vendor/three` Coordinator), открыть через локальный сервер `render-studio.html?w=1080&h=620`, сохранить снимок в `site/assets/ifc-building.webp`, текст из `<pre id="room">` — в `tools/room.json`, затем `python tools/room_overlay.py`.
 
 ## Позже
 

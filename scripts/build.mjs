@@ -23,9 +23,7 @@ function renderContacts({ telegram }) {
   if (url.protocol !== 'https:' || url.hostname !== 't.me' || url.pathname === '/') {
     throw new Error('Укажите ссылку на канал Telegram вида https://t.me/…');
   }
-  return `<a class="button secondary telegram" href="${escape(url.href)}" target="_blank" rel="noopener">
-          <svg class="icon" aria-hidden="true"><use href="#i-telegram"/></svg>Telegram
-        </a>`;
+  return `<a class="telegram" href="${escape(url.href)}" target="_blank" rel="noopener">Telegram</a>`;
 }
 
 // Актуальный установщик: из downloads.json, если его уже собрали, иначе ссылка на страницу релизов.
@@ -41,15 +39,19 @@ async function installer() {
 }
 
 export async function build() {
-  const [template, art, dl] = await Promise.all([
+  const [template, art, roomBefore, roomAfter, dl] = await Promise.all([
     readFile(join(source, 'index.html'), 'utf8'),
     readFile(join(source, 'hero.svg'), 'utf8'),
+    readFile(join(source, 'room-before.svg'), 'utf8'),
+    readFile(join(source, 'room-after.svg'), 'utf8'),
     installer()
   ]);
   const values = {
     platform: escape(product.platform),
     contacts: renderContacts(product),
     'hero-art': art.trim(),
+    'room-before': roomBefore.trim(),
+    'room-after': roomAfter.trim(),
     'dl-version': escape(dl.version),
     'dl-url': checkedUrl(dl.url, ['https:'])
   };

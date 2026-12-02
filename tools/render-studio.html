@@ -10,7 +10,7 @@ import { LineGeometry } from './three/lines/LineGeometry.js';
 import { LineMaterial } from './three/lines/LineMaterial.js';
 
 const params = new URLSearchParams(location.search);
-const sceneName = params.get('s') || 'before';
+const sceneName = 'base';
 const W = +params.get('w') || innerWidth, H = +params.get('h') || innerHeight;
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
@@ -108,7 +108,7 @@ function roomVolume(points, y0, h) {
 
 // ---- building --------------------------------------------------------------
 // Plan in metres: X along the long facade, Z into depth. Y is up.
-const LX = 36, LZ = 15, FH = 3.2, FLOORS = 7, T = .3, SLAB = .25;
+const LX = 24, LZ = 15, FH = 3.4, FLOORS = 2, T = .3, SLAB = .25;
 const level = n => n * FH;
 const winStep = 3, winW = 1.6, sill = .9, head = 2.45;
 const windows = []; // {x0,y0,z0,x1,y1,z1}
@@ -168,62 +168,84 @@ function building({ withInterior = true, glass = MAT.glass, slabMat = MAT.slab }
 }
 
 // Room 592 on floor 3: an L-shaped flat across two bays.
-const ROOM = [[12.15, 8.85], [23.9, 8.85], [23.9, 11.6], [20.4, 11.6], [20.4, 14.65], [12.15, 14.65]];
-const roomFloor = 3;
+const ROOM = [[6.15, 8.85], [17.85, 8.85], [17.85, 11.6], [14.4, 11.6], [14.4, 14.65], [6.15, 14.65]];
+const roomFloor = 0;
 
 // ---- scenes ----------------------------------------------------------------
 const camera = new THREE.PerspectiveCamera(34, W / H, .5, 500);
-// Fit the whole building into the frame: fixed 3/4 view, even margins.
-function fitBuilding(margin = .07) {
+// Fit the whole building into the frame: near-isometric view like the original scheme.
+const DIR = new THREE.Vector3(.6, .6, .92).normalize();
+function fitBuilding(margin = .11) {
   const box3 = new THREE.Box3(new THREE.Vector3(0, 0, 0), new THREE.Vector3(LX, level(FLOORS), LZ));
   const corners = [];
   for (const x of [box3.min.x, box3.max.x]) for (const y of [box3.min.y, box3.max.y]) for (const z of [box3.min.z, box3.max.z]) corners.push(new THREE.Vector3(x, y, z));
-  const dir = new THREE.Vector3(-.62, .52, .86).normalize();
   const target = box3.getCenter(new THREE.Vector3());
-  camera.fov = 24; camera.aspect = W / H; camera.updateProjectionMatrix();
-  let dist = 80;
+  camera.fov = 10; camera.aspect = W / H; camera.updateProjectionMatrix();
+  let dist = 300;
   for (let i = 0; i < 40; i++) {
-    camera.position.copy(target).addScaledVector(dir, dist); camera.lookAt(target); camera.updateMatrixWorld();
+    camera.position.copy(target).addScaledVector(DIR, dist); camera.lookAt(target); camera.updateMatrixWorld();
     let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
-    for (const c of corners) { const p = c.clone().project(camera); x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y); }
-    // recentre on the projected bounds, then scale distance to the margin
+    for (const c of corners) { const q = c.clone().project(camera); x0 = Math.min(x0, q.x); x1 = Math.max(x1, q.x); y0 = Math.min(y0, q.y); y1 = Math.max(y1, q.y); }
     const right = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0), up = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 1);
     const halfH = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * dist, halfW = halfH * camera.aspect;
     target.addScaledVector(right, (x0 + x1) / 2 * halfW).addScaledVector(up, (y0 + y1) / 2 * halfH);
-    const extent = Math.max((x1 - x0) / 2, (y1 - y0) / 2);
-    dist *= extent / (1 - margin);
+    dist *= Math.max((x1 - x0) / 2, (y1 - y0) / 2) / (1 - margin);
   }
-  camera.position.copy(target).addScaledVector(dir, dist); camera.lookAt(target);
+  camera.position.copy(target).addScaledVector(DIR, dist); camera.lookAt(target); camera.updateMatrixWorld();
 }
 function ground() {
-  const grid = new THREE.GridHelper(150, 25, 0x2a2d35, 0x24262d);
+  const grid = new THREE.GridHelper(150, 50, 0x2a2d35, 0x24262d);
   grid.position.set(LX / 2, -.02, LZ / 2); scene.add(grid);
 }
-// Clean massing: one translucent volume per floor, outline edges only.
+// Clean building: slabs with thickness, faint floor volumes, a few partition lines on the upper level.
 function cleanBuilding() {
-  const face = new THREE.MeshLambertMaterial({ color: 0xaab0bb, transparent: true, opacity: .07, depthWrite: false, side: THREE.DoubleSide });
-  const edge = new THREE.LineBasicMaterial({ color: 0xdfe5ee, transparent: true, opacity: .34, depthWrite: false });
-  for (let f = 0; f < FLOORS; f++) {
-    const g = new THREE.BoxGeometry(LX, FH, LZ); g.translate(LX / 2, level(f) + FH / 2, LZ / 2);
-    const m = new THREE.Mesh(g, face); m.renderOrder = 1; scene.add(m);
-    const l = new THREE.LineSegments(new THREE.EdgesGeometry(g), edge); l.renderOrder = 2; scene.add(l);
+  const slab = new THREE.MeshLambertMaterial({ color: 0xb4bac4, transparent: true, opacity: .16, depthWrite: false, side: THREE.DoubleSide });
+  const face = new THREE.MeshLambertMaterial({ color: 0xaab0bb, transparent: true, opacity: .05, depthWrite: false, side: THREE.DoubleSide });
+  const edge = (o) => new THREE.LineBasicMaterial({ color: 0xdfe5ee, transparent: true, opacity: o, depthWrite: false });
+  const add = (g, mat, eo, order) => {
+    const m = new THREE.Mesh(g, mat); m.renderOrder = order; scene.add(m);
+    const l = new THREE.LineSegments(new THREE.EdgesGeometry(g), edge(eo)); l.renderOrder = order + 1; scene.add(l);
+  };
+  for (let f = 0; f <= FLOORS; f++) {
+    const g = new THREE.BoxGeometry(LX, SLAB, LZ); g.translate(LX / 2, level(f) + SLAB / 2, LZ / 2); add(g, slab, .5, 1);
   }
-  // the room's own floor plate, a touch denser so the contour has something to sit on
-  const plate = new THREE.BoxGeometry(LX, .02, LZ); plate.translate(LX / 2, level(roomFloor) + SLAB, LZ / 2);
-  const pm = new THREE.Mesh(plate, new THREE.MeshBasicMaterial({ color: 0xaab0bb, transparent: true, opacity: .1, depthWrite: false }));
-  pm.renderOrder = 3; scene.add(pm);
+  for (let f = 0; f < FLOORS; f++) {
+    const g = new THREE.BoxGeometry(LX, FH - SLAB, LZ); g.translate(LX / 2, level(f) + SLAB + (FH - SLAB) / 2, LZ / 2); add(g, face, .28, 3);
+  }
+  // corridor and party walls as single lines on each storey's floor
+  const lines = [];
+  for (let f = 0; f < FLOORS; f++) {
+    const y = level(f) + SLAB + .01;
+    lines.push(0, y, 6.3, LX, y, 6.3, 0, y, 8.7, LX, y, 8.7);
+    for (const x of [6, 12, 18]) lines.push(x, y, 0, x, y, 6.3, x, y, 8.7, x, y, LZ);
+    // facade grid: a vertical every 6 m on both long sides and at the corridor ends
+    for (const x of [6, 12, 18]) lines.push(x, y, 0, x, level(f + 1), 0, x, y, LZ, x, level(f + 1), LZ);
+    for (const z of [6.3, 8.7]) lines.push(0, y, z, 0, level(f + 1), z, LX, y, z, LX, level(f + 1), z);
+  }
+  const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(lines, 3));
+  const ls = new THREE.LineSegments(lg, edge(.2)); ls.renderOrder = 2; scene.add(ls);
+}
+// Room geometry projected to image pixels, for the animated SVG overlay on the page.
+function exportRoom() {
+  const y0 = level(roomFloor) + SLAB + .02, y1 = level(roomFloor + 1) - .04;
+  const proj = (x, y, z) => { const q = new THREE.Vector3(x, y, z).project(camera); return [+((q.x + 1) / 2 * W).toFixed(1), +((1 - q.y) / 2 * H).toFixed(1)]; };
+  const floor = ROOM.map(([x, z]) => proj(x, y0, z)), top = ROOM.map(([x, z]) => proj(x, y1, z));
+  // side faces facing the camera (outward normal · view direction > 0)
+  const sides = [];
+  const n = ROOM.length;
+  let area = 0; for (let i = 0; i < n; i++) { const [a, b] = ROOM[i], [c, d] = ROOM[(i + 1) % n]; area += a * d - c * b; }
+  for (let i = 0; i < n; i++) {
+    const [x1, z1] = ROOM[i], [x2, z2] = ROOM[(i + 1) % n];
+    let nx = z2 - z1, nz = -(x2 - x1); if (area < 0) { nx = -nx; nz = -nz; }
+    const mid = new THREE.Vector3((x1 + x2) / 2, (y0 + y1) / 2, (z1 + z2) / 2);
+    const toCam = camera.position.clone().sub(mid);
+    if (nx * toCam.x + nz * toCam.z > 0) sides.push([floor[i], floor[(i + 1) % n], top[(i + 1) % n], top[i]]);
+  }
+  const pre = document.createElement('pre'); pre.id = 'room';
+  pre.textContent = JSON.stringify({ W, H, floor, top, sides }); document.body.appendChild(pre);
 }
 const scenes = {
-  before() {
-    ground(); cleanBuilding();
-    contour(ROOM, level(roomFloor) + SLAB + .03);
-    fitBuilding();
-  },
-  after() {
-    ground(); cleanBuilding();
-    roomVolume(ROOM, level(roomFloor) + SLAB + .02, FH - SLAB - .06);
-    fitBuilding();
-  }
+  base() { ground(); cleanBuilding(); fitBuilding(); exportRoom(); }
 };
 scenes[sceneName]();
 camera.aspect = W / H; camera.updateProjectionMatrix();
