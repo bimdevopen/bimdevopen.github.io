@@ -61,7 +61,7 @@ function prism(points, y0, h, mat, edge = 'strong', order = 10) {
 function contour(points, y, color = 0xffb85c) {
   const pts = [...points, points[0]].flatMap(([x, z]) => [x, y, z]);
   const g = new LineGeometry(); g.setPositions(pts);
-  const m = new LineMaterial({ color, linewidth: 4, dashed: true, dashSize: .8, gapSize: .5, transparent: true, depthTest: false, worldUnits: false });
+  const m = new LineMaterial({ color, linewidth: 6, dashed: true, dashSize: 1, gapSize: .6, transparent: true, depthTest: false, worldUnits: false });
   m.resolution.set(W, H);
   const l = new Line2(g, m); l.computeLineDistances(); l.renderOrder = 50; scene.add(l);
   const fillShape = new THREE.Shape(points.map(([x, z]) => new THREE.Vector2(x, -z)));
@@ -173,56 +173,42 @@ const roomFloor = 3;
 
 // ---- scenes ----------------------------------------------------------------
 const camera = new THREE.PerspectiveCamera(34, W / H, .5, 500);
+// Fit the whole building into the frame: fixed 3/4 view, even margins.
+function fitBuilding(margin = .07) {
+  const box3 = new THREE.Box3(new THREE.Vector3(-.2, 0, -.2), new THREE.Vector3(LX + .2, level(FLOORS) + 2.6, LZ + .2));
+  const corners = [];
+  for (const x of [box3.min.x, box3.max.x]) for (const y of [box3.min.y, box3.max.y]) for (const z of [box3.min.z, box3.max.z]) corners.push(new THREE.Vector3(x, y, z));
+  const dir = new THREE.Vector3(-.62, .52, .86).normalize();
+  const target = box3.getCenter(new THREE.Vector3());
+  camera.fov = 24; camera.aspect = W / H; camera.updateProjectionMatrix();
+  let dist = 80;
+  for (let i = 0; i < 40; i++) {
+    camera.position.copy(target).addScaledVector(dir, dist); camera.lookAt(target); camera.updateMatrixWorld();
+    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    for (const c of corners) { const p = c.clone().project(camera); x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y); }
+    // recentre on the projected bounds, then scale distance to the margin
+    const right = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0), up = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 1);
+    const halfH = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * dist, halfW = halfH * camera.aspect;
+    target.addScaledVector(right, (x0 + x1) / 2 * halfW).addScaledVector(up, (y0 + y1) / 2 * halfH);
+    const extent = Math.max((x1 - x0) / 2, (y1 - y0) / 2);
+    dist *= extent / (1 - margin);
+  }
+  camera.position.copy(target).addScaledVector(dir, dist); camera.lookAt(target);
+}
+function ground() {
+  const grid = new THREE.GridHelper(120, 40, 0x30343e, 0x262931);
+  grid.position.set(LX / 2, -.02, LZ / 2); scene.add(grid);
+}
 const scenes = {
   before() {
-    building();
+    ground(); building();
     contour(ROOM, level(roomFloor) + SLAB + .03);
-    camera.fov = 30; camera.updateProjectionMatrix();
-    camera.position.set(1, 25, 40); camera.lookAt(18, 10.6, 10);
+    fitBuilding();
   },
   after() {
-    building();
+    ground(); building();
     roomVolume(ROOM, level(roomFloor) + SLAB + .02, FH - SLAB - .06);
-    camera.fov = 30; camera.updateProjectionMatrix();
-    camera.position.set(1, 25, 40); camera.lookAt(18, 10.6, 10);
-  },
-  tep() { // every flat on every floor coloured by its zone
-    building({ withInterior: false, glass: ghost(.06, 0x7f8da3), slabMat: ghost(.14, 0xb0b6c0) });
-    const mats = [MAT.blue, MAT.blueSoft, MAT.blueDeep];
-    for (let f = 1; f < FLOORS; f++) {
-      const y = level(f) + SLAB + .02, h = FH - SLAB - .1;
-      for (let i = 0; i < 6; i++) {
-        prism([[i * 6 + .2, .35], [i * 6 + 5.8, .35], [i * 6 + 5.8, 6.15], [i * 6 + .2, 6.15]], y, h, mats[(i + f) % 3], 'strong', 10);
-        prism([[i * 6 + .2, 8.85], [i * 6 + 5.8, 8.85], [i * 6 + 5.8, 14.65], [i * 6 + .2, 14.65]], y, h, mats[(i + f + 1) % 3], 'strong', 10);
-      }
-      prism([[.35, 6.4], [LX - .35, 6.4], [LX - .35, 8.6], [.35, 8.6]], y, h, ghost(.35, 0xc9ced8), 'ghost', 10);
-    }
-    camera.fov = 32; camera.updateProjectionMatrix();
-    camera.position.set(-17, 32, 53); camera.lookAt(18, 10.5, 7);
-  },
-  check() { // all elements pass except two flagged ones
-    building();
-    const flagged = windows.filter(w => (w.floor === 4 && Math.abs(w.x0 - 18.7) < .01 && w.z0 < 1) || (w.floor === 2 && Math.abs(w.x0 - 9.7) < .01 && w.z0 < 1));
-    for (const w of flagged) box(w.x0, w.y0, w.z0 - .05, w.x1, w.y1, w.z1 + .05, MAT.orange, 'orange', 20);
-    box(23.85, level(5) + SLAB, 0, 25.15, level(6), T, MAT.orange, 'orange', 20);
-    camera.fov = 32; camera.updateProjectionMatrix();
-    camera.position.set(-17, 32, 53); camera.lookAt(18, 10.5, 7);
-  },
-  merge() { // architecture (ghost) + structure model (blue) in one file
-    building({ withInterior: false });
-    for (let f = 0; f <= FLOORS; f++) box(0, level(f), 0, LX, level(f) + SLAB, LZ, MAT.slabBlue, 'strong', 5);
-    for (let f = 0; f < FLOORS; f++)
-      for (const x of [.6, 6, 12, 18, 24, 30, 35.4]) for (const z of [.6, 7.5, 14.4])
-        box(x - .25, level(f) + SLAB, z - .25, x + .25, level(f + 1), z + .25, MAT.frame, 'strong', 6);
-    box(14, 0, 6.35, 18, level(FLOORS) + 2.6, 8.65, MAT.blueDeep, 'strong', 7);
-    camera.fov = 32; camera.updateProjectionMatrix();
-    camera.position.set(-17, 32, 53); camera.lookAt(18, 10.5, 7);
-  },
-  agent() { // the agent's query: every window on the main facade
-    building();
-    for (const w of windows) if (w.z0 < 1 && w.floor > 0) box(w.x0, w.y0, w.z0 - .05, w.x1, w.y1, w.z1 + .05, MAT.blue, 'strong', 20);
-    camera.fov = 32; camera.updateProjectionMatrix();
-    camera.position.set(-17, 32, 53); camera.lookAt(18, 10.5, 7);
+    fitBuilding();
   }
 };
 scenes[sceneName]();
