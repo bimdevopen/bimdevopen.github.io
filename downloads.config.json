@@ -1,0 +1,25 @@
+{
+  "_comment": "Откуда сайт берёт установщики. Скрипт scripts/update_downloads.py читает этот файл и пишет site/downloads.json.",
+  "products": {
+    "coordinator": {
+      "title": "Coordinator",
+      "repo": "nikolaikrasilnikov/Coordinator-releases",
+      "release": "latest",
+      "asset": "^Coordinator_.+_x64-setup\\.exe$"
+    },
+    "coordinator_legacy": {
+      "title": "Coordinator для прежних требований ЦИМ АГР",
+      "repo": "nikolaikrasilnikov/Coordinator-releases",
+      "release": "tag:v0.2.9",
+      "asset": "^Coordinator_.+_x64-setup\\.exe$",
+      "optional": true
+    },
+    "mop": {
+      "title": "Отделка МОП",
+      "repo": null,
+      "release": "latest",
+      "asset": "\\.(msi|exe|zip)$",
+      "optional": true
+    }
+  }
+}

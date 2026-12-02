@@ -1,0 +1,31 @@
+{
+  "generated_at": "2026-12-02T08:57:48+00:00",
+  "products": {
+    "coordinator": {
+      "title": "Coordinator",
+      "available": true,
+      "version": "0.3.3",
+      "tag": "v0.3.3",
+      "published_at": "2026-12-02T08:29:44Z",
+      "file": "Coordinator_0.3.3_x64-setup.exe",
+      "url": "https://github.com/nikolaikrasilnikov/Coordinator-releases/releases/download/v0.3.3/Coordinator_0.3.3_x64-setup.exe",
+      "size": 148907765,
+      "sha256": "c046adfea252acdec11ede3fa233006da6588e1169ce1c1979eb1458af9fc2aa",
+      "release_url": "https://github.com/nikolaikrasilnikov/Coordinator-releases/releases/tag/v0.3.3",
+      "live": {
+        "repo": "nikolaikrasilnikov/Coordinator-releases",
+        "asset": "^Coordinator_.+_x64-setup\\.exe$"
+      }
+    },
+    "coordinator_legacy": {
+      "title": "Coordinator для прежних требований ЦИМ АГР",
+      "available": false,
+      "reason": "GitHub ответил 404"
+    },
+    "mop": {
+      "title": "Отделка МОП",
+      "available": false,
+      "reason": "репозиторий с релизами не указан"
+    }
+  }
+}

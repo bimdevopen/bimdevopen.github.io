@@ -1,0 +1,9 @@
+# Установщики не кладём в репозиторий сайта — они живут в GitHub Releases
+*.exe
+*.msi
+*.sig
+*.ifc
+*.zip
+__pycache__/
+.DS_Store
+Thumbs.db
