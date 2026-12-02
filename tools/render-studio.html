@@ -175,7 +175,7 @@ const roomFloor = 3;
 const camera = new THREE.PerspectiveCamera(34, W / H, .5, 500);
 // Fit the whole building into the frame: fixed 3/4 view, even margins.
 function fitBuilding(margin = .07) {
-  const box3 = new THREE.Box3(new THREE.Vector3(-.2, 0, -.2), new THREE.Vector3(LX + .2, level(FLOORS) + 2.6, LZ + .2));
+  const box3 = new THREE.Box3(new THREE.Vector3(0, 0, 0), new THREE.Vector3(LX, level(FLOORS), LZ));
   const corners = [];
   for (const x of [box3.min.x, box3.max.x]) for (const y of [box3.min.y, box3.max.y]) for (const z of [box3.min.z, box3.max.z]) corners.push(new THREE.Vector3(x, y, z));
   const dir = new THREE.Vector3(-.62, .52, .86).normalize();
@@ -196,17 +196,31 @@ function fitBuilding(margin = .07) {
   camera.position.copy(target).addScaledVector(dir, dist); camera.lookAt(target);
 }
 function ground() {
-  const grid = new THREE.GridHelper(120, 40, 0x30343e, 0x262931);
+  const grid = new THREE.GridHelper(150, 25, 0x2a2d35, 0x24262d);
   grid.position.set(LX / 2, -.02, LZ / 2); scene.add(grid);
+}
+// Clean massing: one translucent volume per floor, outline edges only.
+function cleanBuilding() {
+  const face = new THREE.MeshLambertMaterial({ color: 0xaab0bb, transparent: true, opacity: .07, depthWrite: false, side: THREE.DoubleSide });
+  const edge = new THREE.LineBasicMaterial({ color: 0xdfe5ee, transparent: true, opacity: .34, depthWrite: false });
+  for (let f = 0; f < FLOORS; f++) {
+    const g = new THREE.BoxGeometry(LX, FH, LZ); g.translate(LX / 2, level(f) + FH / 2, LZ / 2);
+    const m = new THREE.Mesh(g, face); m.renderOrder = 1; scene.add(m);
+    const l = new THREE.LineSegments(new THREE.EdgesGeometry(g), edge); l.renderOrder = 2; scene.add(l);
+  }
+  // the room's own floor plate, a touch denser so the contour has something to sit on
+  const plate = new THREE.BoxGeometry(LX, .02, LZ); plate.translate(LX / 2, level(roomFloor) + SLAB, LZ / 2);
+  const pm = new THREE.Mesh(plate, new THREE.MeshBasicMaterial({ color: 0xaab0bb, transparent: true, opacity: .1, depthWrite: false }));
+  pm.renderOrder = 3; scene.add(pm);
 }
 const scenes = {
   before() {
-    ground(); building();
+    ground(); cleanBuilding();
     contour(ROOM, level(roomFloor) + SLAB + .03);
     fitBuilding();
   },
   after() {
-    ground(); building();
+    ground(); cleanBuilding();
     roomVolume(ROOM, level(roomFloor) + SLAB + .02, FH - SLAB - .06);
     fitBuilding();
   }

@@ -18,21 +18,14 @@ function checkedUrl(value, protocols) {
   return escape(url.href);
 }
 
-function renderContacts({ contacts, telegram }) {
-  const channels = [...contacts];
-  if (telegram) {
-    const url = new URL(telegram);
-    if (url.protocol !== 'https:' || url.hostname !== 't.me' || url.pathname === '/') {
-      throw new Error('Укажите подтверждённую ссылку на канал или профиль Telegram');
-    }
-    channels.unshift({ label: 'Telegram-канал bim/dev', url: url.href });
+function renderContacts({ telegram }) {
+  const url = new URL(telegram);
+  if (url.protocol !== 'https:' || url.hostname !== 't.me' || url.pathname === '/') {
+    throw new Error('Укажите ссылку на канал Telegram вида https://t.me/…');
   }
-  if (!channels.length) return '<p>Контакты появятся после подтверждения.</p>';
-  const links = channels.map(({ label, url }) => {
-    if (typeof label !== 'string' || !label.trim()) throw new Error('Укажите название контакта');
-    return `<li><a href="${checkedUrl(url, ['https:', 'mailto:'])}">${escape(label.trim())}</a></li>`;
-  });
-  return `<ul>${links.join('')}</ul>`;
+  return `<a class="button secondary telegram" href="${escape(url.href)}" target="_blank" rel="noopener">
+          <svg class="icon" aria-hidden="true"><use href="#i-telegram"/></svg>Telegram
+        </a>`;
 }
 
 // Актуальный установщик: из downloads.json, если его уже собрали, иначе ссылка на страницу релизов.
