@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T08:57:48+00:00",
+  "generated_at": "2026-12-02T09:08:37+00:00",
   "products": {
     "coordinator": {
       "title": "Coordinator",
@@ -16,16 +16,6 @@
         "repo": "nikolaikrasilnikov/Coordinator-releases",
         "asset": "^Coordinator_.+_x64-setup\\.exe$"
       }
-    },
-    "coordinator_legacy": {
-      "title": "Coordinator для прежних требований ЦИМ АГР",
-      "available": false,
-      "reason": "GitHub ответил 404"
-    },
-    "mop": {
-      "title": "Отделка МОП",
-      "available": false,
-      "reason": "репозиторий с релизами не указан"
     }
   }
 }
