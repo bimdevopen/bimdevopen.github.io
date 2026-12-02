@@ -1,255 +1,206 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-theme="light">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Coordinator — bim/dev</title>
-<meta name="description" content="Coordinator — проверка и срочные правки IFC для ЦИМ АГР без переэкспорта из Revit. Бесплатно для Windows.">
-<meta property="og:title" content="Coordinator — bim/dev">
-<meta property="og:description" content="Когда правки в IFC срочные, а на переэкспорт нет времени.">
-<link rel="icon" href="assets/mascot.svg" type="image/svg+xml">
-<style>
-  /* Вариант Д — «Сетка», после аудита скиллом frontend-design.
-     Первый экран: осьминог (форма из mascot.svg, кончики дорисованы), название, фраза, кнопка.
-     Ниже — открытая сетка из тонких линий. Без рисованных иконок, номеров и стрелок. */
-  @font-face { font-family: "Manrope"; src: url("assets/Manrope.ttf") format("truetype"); font-weight: 200 800; font-display: swap; }
-  :root {
-    --paper: #F2F1EC; --ink: #101113; --ink-2: #4A4B50; --line: rgba(16,17,19,.22); --line-soft: rgba(35,64,255,.15);
-    --cobalt: #2340FF; --f: "Manrope", ui-sans-serif, system-ui, sans-serif;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body { background: var(--paper); color: var(--ink); font: 500 17px/1.5 var(--f); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
-  a { color: inherit; text-decoration: none; }
-  img { display: block; max-width: 100%; height: auto; }
-  :focus-visible { outline: 3px solid var(--cobalt); outline-offset: -3px; }
-
-  .page { max-width: 1440px; margin: 0 auto; border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
-  .g { display: grid; grid-template-columns: repeat(4, 1fr); }
-  .c { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); min-width: 0; }
-  .c:last-child { border-right: 0; }
-  .s2 { grid-column: span 2; } .s3 { grid-column: span 3; } .s4 { grid-column: span 4; border-right: 0; }
-  .pad { padding: 28px 32px; }
-
-  /* шапка */
-  .top .c { height: 64px; display: flex; align-items: center; padding: 0 32px; font-weight: 700; }
-  .top .logo { gap: 10px; }
-  .top .logo svg { height: 18px; width: auto; }
-  .top .act { justify-content: flex-end; font-weight: 700; }
-  .top .act:hover { color: var(--cobalt); }
-
-  /* ── первый экран: осьминог, название, фраза, кнопка ── */
-  .stage { position: relative; height: 420px; overflow: hidden;
-    background-image: linear-gradient(var(--line-soft) 1px, transparent 1px), linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
-    background-size: 42px 42px; background-position: center bottom; }
-  .octo { position: absolute; left: 50%; bottom: 4%; height: 93%; width: auto; transform: translateX(-50%); overflow: visible; }
-  .octo .whole { transform-box: fill-box; transform-origin: 50% 100%; animation: bob 6s ease-in-out infinite; }
-  .octo .arm { transform-box: fill-box; animation: sway 4.6s ease-in-out infinite; }
-  .octo .arm-left { transform-origin: 100% 0; } .octo .arm-right { transform-origin: 0 0; animation-delay: -1.5s; }
-  .octo .arm-down { transform-origin: 70% 0; animation-delay: -.8s; } .octo .arm-curl { transform-origin: 30% 0; animation-delay: -2.4s; }
-  .octo .lids { transform-box: fill-box; transform-origin: center; animation: blink 6s infinite; }
-  @keyframes bob { 0%, 100% { transform: translateY(0) rotate(-1.2deg); } 50% { transform: translateY(-3%) rotate(1.2deg); } }
-  @keyframes sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(5deg); } }
-  @keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 96.5% { transform: scaleY(.08); } }
-
-  .word .c { padding: 0 26px 6px; }
-  .word h1 { font-weight: 800; font-size: clamp(60px, 16.4vw, 236px); line-height: .98; letter-spacing: -0.06em; }
-  .cta .phrase { font-size: clamp(22px, 2.3vw, 32px); line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; max-width: 22ch; }
-  .dl-cell { display: flex; flex-direction: column; justify-content: center; gap: 8px; background: var(--cobalt); color: #fff; padding: 24px 32px; transition: background .2s; }
-  .dl-cell:hover { background: #1A33E0; }
-  .dl-cell b { font-size: clamp(24px, 2.4vw, 34px); font-weight: 800; letter-spacing: -0.03em; }
-  .dl-cell span { opacity: .82; font-size: 15px; }
-
-  /* рабочий цикл крупным шрифтом */
-  .type .big { display: block; font-weight: 700; font-size: clamp(48px, 8vw, 120px); line-height: 1; letter-spacing: -0.05em; padding: 18px 30px 26px; }
-  .type .note { display: flex; align-items: flex-end; padding: 26px 30px; color: var(--ink-2); font-size: 16px; }
-  .mesh { min-height: 150px; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 50px 50px; }
-
-  /* манифест */
-  .manifest .c { min-height: 280px; display: flex; align-items: flex-end; }
-  .manifest p { font-size: clamp(24px, 2.7vw, 40px); line-height: 1.2; font-weight: 600; letter-spacing: -0.025em; padding: 36px 32px; max-width: 34ch; }
-
-  /* возможности: только текст */
-  .skills .c { min-height: 230px; padding: 28px 26px; display: flex; flex-direction: column; justify-content: flex-end; }
-  .skills h3 { font-size: 24px; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; }
-  .skills p { margin-top: 10px; color: var(--ink-2); font-size: 15px; }
-
-  /* разделы с огромными заголовками */
-  .sec .c { padding: 22px 30px 26px; }
-  .sec h2 { font-weight: 700; font-size: clamp(40px, 8.6vw, 128px); line-height: .95; letter-spacing: -0.05em; }
-  .sec .txt { display: flex; align-items: flex-end; font-size: 15px; color: var(--ink-2); }
-  .shot { position: relative; background: #1b1c20; }
-  .shot img { width: 100%; height: 100%; object-fit: cover; }
-  .shot figcaption { position: absolute; left: 16px; bottom: 14px; padding: 7px 13px; border-radius: 999px; background: var(--paper); font-size: 14px; font-weight: 700; }
-  .tep { background: #fff; padding: 20px 0 0 20px; }
-
-  .prod { display: flex; flex-direction: column; gap: 14px; min-height: 250px; }
-  .prod h3 { font-size: 30px; font-weight: 800; letter-spacing: -0.035em; }
-  .prod p { color: var(--ink-2); max-width: 34ch; }
-  .prod .row { margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; font-size: 14px; color: var(--ink-2); }
-  .btn { display: inline-flex; align-items: center; height: 50px; padding: 0 22px; border-radius: 999px; font-weight: 700; }
-  .btn.blue { background: var(--cobalt); color: #fff; } .btn.blue:hover { background: #1A33E0; }
-  .btn.line { box-shadow: inset 0 0 0 1.5px var(--ink); } .btn.line:hover { background: var(--ink); color: var(--paper); }
-  .inline { text-decoration: underline; text-underline-offset: 3px; }
-  .sha { font-size: 12px; color: var(--ink-2); word-break: break-all; }
-  .sha code { font-family: ui-monospace, Consolas, monospace; }
-  [hidden] { display: none !important; }
-
-  .foot .c { height: 64px; display: flex; align-items: center; padding: 0 32px; font-size: 14px; font-weight: 600; }
-  .foot a:hover { color: var(--cobalt); }
-
-  @media (max-width: 900px) {
-    .g { grid-template-columns: repeat(2, 1fr); }
-    .s3, .s4 { grid-column: span 2; }
-    .c:nth-child(2n), .s2, .s3, .s4 { border-right: 0; }
-    .top .mid, .type .note { display: none; }
-    .skills .c { min-height: 180px; }
-  }
-  @media (max-width: 560px) {
-    .g { grid-template-columns: 1fr; }
-    .g.top { grid-template-columns: 1fr auto; }
-    .s2, .s3, .s4 { grid-column: span 1; }
-    .c { border-right: 0; }
-    .pad, .dl-cell { padding: 22px 18px; }
-    .top .c { padding: 0 18px; }
-    .stage { height: 300px; }
-    .word .c { padding: 0 12px 4px; }
-    .type .big { padding: 14px 18px 20px; }
-    .mesh { min-height: 90px; }
-    .manifest .c { min-height: 0; }
-    .manifest p { padding: 28px 18px; }
-    .skills .c { min-height: 0; padding: 24px 18px; }
-    .sec .c { padding: 20px 18px; }
-    .foot .c { height: 52px; padding: 0 18px; }
-  }
-  @media (prefers-reduced-motion: reduce) { .octo .whole, .octo .arm, .octo .lids { animation: none; } }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Coordinator — бесплатный инструмент bim/dev для проверки и исправления IFC перед сдачей ЦИМ АГР.">
+  <title>Coordinator — правки в IFC без переэкспорта | bim/dev</title>
+  <meta property="og:title" content="Coordinator — правки в IFC без переэкспорта">
+  <meta property="og:description" content="BIM-инструмент для ЦИМ АГР от bim/dev. Бесплатно для Windows.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bimdevopen.github.io/">
+  <link rel="icon" href="assets/mascot.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/onest.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="main.js"></script>
+  <script src="downloads.js" defer></script>
 </head>
 <body>
-<div class="page">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="logo-mark" viewBox="107 186 334 65">
+      <path fill-rule="nonzero" fill="currentColor" d="M 110.371094 232.472656 L 134.910156 247.289062 L 134.910156 226.925781 L 122.640625 202.066406 L 110.371094 212.109375 Z M 110.371094 232.472656"/>
+      <path fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" d="M 36.718218 82.050224 L 36.718218 58.220487 M 36.718218 58.220487 L 22.360036 29.129282 M 36.718218 58.220487 L 87.998094 43.048628" transform="matrix(0.854532, 0, 0, 0.854532, 103.533251, 177.174492)"/>
+      <path fill="none" stroke-width="3.4" stroke-linecap="butt" stroke-linejoin="round" stroke="currentColor" d="M 8.001854 40.881873 L 22.360036 29.129282 L 73.639912 13.948281 L 87.998094 43.048628 L 87.998094 66.869223 L 36.718218 82.050224 L 8.001854 64.71161 Z M 8.001854 40.881873" transform="matrix(0.854532, 0, 0, 0.854532, 103.533251, 177.174492)"/>
+      <path fill-rule="nonzero" fill="currentColor" d="M 159.453125 240.023438 L 168.210938 237.425781 L 168.210938 222.773438 L 159.453125 225.363281 Z M 159.453125 240.023438"/>
+      <path fill-rule="nonzero" fill="currentColor" d="M 218.953125 240.269531 C 216.300781 240.269531 214.191406 239.539062 212.632812 238.074219 C 211.070312 236.609375 210.292969 234.613281 210.292969 232.074219 L 211.636719 233.539062 L 210.292969 233.539062 L 210.292969 239.683594 L 204.027344 239.683594 L 204.027344 196.957031 L 210.351562 196.957031 L 210.351562 206.148438 L 210.175781 213.636719 L 211.636719 213.636719 L 210.292969 215.101562 C 210.292969 212.566406 211.082031 210.566406 212.660156 209.101562 C 214.242188 207.640625 216.339844 206.90625 218.953125 206.90625 C 222.191406 206.90625 224.785156 208 226.738281 210.183594 C 228.6875 212.371094 229.664062 215.335938 229.664062 219.082031 L 229.664062 228.152344 C 229.664062 231.859375 228.6875 234.808594 226.738281 236.992188 C 224.785156 239.175781 222.191406 240.269531 218.953125 240.269531 Z M 216.789062 234.769531 C 218.855469 234.769531 220.476562 234.171875 221.644531 232.984375 C 222.816406 231.792969 223.402344 230.066406 223.402344 227.800781 L 223.402344 219.375 C 223.402344 217.109375 222.816406 215.382812 221.644531 214.195312 C 220.476562 213.003906 218.855469 212.410156 216.789062 212.410156 C 214.796875 212.410156 213.226562 213.023438 212.078125 214.253906 C 210.925781 215.480469 210.351562 217.1875 210.351562 219.375 L 210.351562 227.800781 C 210.351562 229.988281 210.925781 231.695312 212.078125 232.925781 C 213.226562 234.152344 214.796875 234.769531 216.789062 234.769531 Z M 238.386719 239.683594 L 238.386719 233.949219 L 249.683594 233.949219 L 249.683594 213.230469 L 239.847656 213.230469 L 239.847656 207.492188 L 255.828125 207.492188 L 255.828125 233.949219 L 266.1875 233.949219 L 266.1875 239.683594 Z M 252.140625 201.933594 C 250.773438 201.933594 249.683594 201.570312 248.863281 200.851562 C 248.042969 200.128906 247.632812 199.164062 247.632812 197.953125 C 247.632812 196.703125 248.042969 195.71875 248.863281 194.996094 C 249.683594 194.273438 250.773438 193.914062 252.140625 193.914062 C 253.503906 193.914062 254.597656 194.273438 255.417969 194.996094 C 256.238281 195.71875 256.648438 196.703125 256.648438 197.953125 C 256.648438 199.164062 256.238281 200.128906 255.417969 200.851562 C 254.597656 201.570312 253.503906 201.933594 252.140625 201.933594 Z M 271.628906 239.683594 L 271.628906 207.492188 L 276.898438 207.492188 L 276.898438 211.589844 L 278.070312 211.589844 L 277.191406 212.820312 C 277.191406 211.023438 277.679688 209.589844 278.652344 208.515625 C 279.628906 207.445312 280.9375 206.90625 282.574219 206.90625 C 284.332031 206.90625 285.6875 207.589844 286.644531 208.957031 C 287.597656 210.320312 288.078125 212.195312 288.078125 214.574219 L 286.671875 211.589844 L 288.898438 211.589844 L 287.960938 212.820312 C 287.960938 211.023438 288.457031 209.589844 289.453125 208.515625 C 290.449219 207.445312 291.785156 206.90625 293.460938 206.90625 C 295.453125 206.90625 297.011719 207.660156 298.144531 209.160156 C 299.277344 210.664062 299.839844 212.664062 299.839844 215.160156 L 299.839844 239.683594 L 294.222656 239.683594 L 294.222656 215.335938 C 294.222656 214.125 293.960938 213.191406 293.433594 212.527344 C 292.90625 211.863281 292.15625 211.53125 291.179688 211.53125 C 290.203125 211.53125 289.453125 211.851562 288.925781 212.496094 C 288.398438 213.140625 288.136719 214.066406 288.136719 215.277344 L 288.136719 239.683594 L 283.394531 239.683594 L 283.394531 215.335938 C 283.394531 214.085938 283.121094 213.140625 282.574219 212.496094 C 282.027344 211.851562 281.25 211.53125 280.234375 211.53125 C 279.257812 211.53125 278.527344 211.851562 278.039062 212.496094 C 277.550781 213.140625 277.308594 214.066406 277.308594 215.277344 L 277.308594 239.683594 Z M 306.691406 246.121094 L 327.292969 191.105469 L 333.847656 191.105469 L 313.246094 246.121094 Z M 352.519531 240.269531 C 349.28125 240.269531 346.683594 239.175781 344.734375 236.992188 C 342.78125 234.808594 341.808594 231.859375 341.808594 228.152344 L 341.808594 219.082031 C 341.808594 215.335938 342.78125 212.371094 344.734375 210.183594 C 346.683594 208 349.28125 206.90625 352.519531 206.90625 C 355.171875 206.90625 357.277344 207.640625 358.839844 209.101562 C 360.398438 210.566406 361.179688 212.566406 361.179688 215.101562 L 359.835938 213.636719 L 361.296875 213.636719 L 361.121094 206.148438 L 361.121094 196.957031 L 367.441406 196.957031 L 367.441406 239.683594 L 361.179688 239.683594 L 361.179688 233.539062 L 359.835938 233.539062 L 361.179688 232.074219 C 361.179688 234.613281 360.398438 236.609375 358.839844 238.074219 C 357.277344 239.539062 355.171875 240.269531 352.519531 240.269531 Z M 354.683594 234.769531 C 356.671875 234.769531 358.246094 234.152344 359.394531 232.925781 C 360.546875 231.695312 361.121094 229.988281 361.121094 227.800781 L 361.121094 219.375 C 361.121094 217.1875 360.546875 215.480469 359.394531 214.253906 C 358.246094 213.023438 356.671875 212.410156 354.683594 212.410156 C 352.617188 212.410156 350.996094 213.003906 349.824219 214.195312 C 348.65625 215.382812 348.070312 217.109375 348.070312 219.375 L 348.070312 227.800781 C 348.070312 230.066406 348.65625 231.792969 349.824219 232.984375 C 350.996094 234.171875 352.617188 234.769531 354.683594 234.769531 Z M 389.332031 240.269531 C 386.71875 240.269531 384.425781 239.753906 382.457031 238.71875 C 380.484375 237.683594 378.972656 236.230469 377.921875 234.359375 C 376.867188 232.484375 376.339844 230.300781 376.339844 227.800781 L 376.339844 219.375 C 376.339844 216.839844 376.867188 214.644531 377.921875 212.789062 C 378.972656 210.9375 380.484375 209.492188 382.457031 208.457031 C 384.425781 207.425781 386.71875 206.90625 389.332031 206.90625 C 391.988281 206.90625 394.289062 207.425781 396.238281 208.457031 C 398.191406 209.492188 399.691406 210.9375 400.746094 212.789062 C 401.800781 214.644531 402.328125 216.839844 402.328125 219.375 L 402.328125 225.109375 L 382.425781 225.109375 L 382.425781 227.800781 C 382.425781 230.183594 383.023438 231.996094 384.210938 233.246094 C 385.402344 234.496094 387.128906 235.117188 389.390625 235.117188 C 391.226562 235.117188 392.707031 234.796875 393.839844 234.152344 C 394.972656 233.507812 395.675781 232.5625 395.945312 231.3125 L 402.210938 231.3125 C 401.742188 234.046875 400.335938 236.222656 397.996094 237.839844 C 395.65625 239.460938 392.765625 240.269531 389.332031 240.269531 Z M 396.238281 221.304688 L 396.238281 219.316406 C 396.238281 216.976562 395.65625 215.160156 394.484375 213.871094 C 393.3125 212.585938 391.597656 211.941406 389.332031 211.941406 C 387.109375 211.941406 385.402344 212.585938 384.210938 213.871094 C 383.023438 215.160156 382.425781 216.996094 382.425781 219.375 L 382.425781 220.835938 L 396.707031 220.777344 Z M 419.710938 239.683594 L 409.058594 207.492188 L 415.496094 207.492188 L 422.109375 228.09375 C 422.539062 229.304688 422.917969 230.523438 423.25 231.753906 C 423.582031 232.984375 423.828125 233.949219 423.984375 234.652344 C 424.179688 233.949219 424.441406 232.984375 424.773438 231.753906 C 425.105469 230.523438 425.445312 229.304688 425.796875 228.09375 L 432.292969 207.492188 L 438.671875 207.492188 L 428.019531 239.683594 Z M 419.710938 239.683594"/>
+    </symbol>
+    <symbol id="i-download" viewBox="0 0 24 24">
+      <path d="M12 3v12m-4-4 4 4 4-4M5 15v5h14v-5"/>
+    </symbol>
+    <symbol id="i-play" viewBox="0 0 24 24">
+      <path d="m9 5 11 7-11 7z" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/>
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24">
+      <path d="M20 15.3A8.4 8.4 0 0 1 8.7 4a8.5 8.5 0 1 0 11.3 11.3Z"/>
+    </symbol>
+    <symbol id="i-windows" viewBox="0 0 24 24">
+      <path d="M3 5.6 10.6 4.5v6.9H3zm9-1.3L21 3v8.4h-9zm-9 8.4h7.6v6.9L3 18.5zm9 0h9V21l-9-1.3z" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+      <path d="M4 12h15m-6-6 6 6-6 6"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="m5 12 4 4 10-10"/>
+    </symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24">
+      <path d="M9 5v14m6-14v14"/>
+    </symbol>
+  </svg>
 
-  <header class="g top">
-    <a class="c logo" href="#"><svg viewBox="-4 -2 108 93" aria-hidden="true"><g fill="currentColor" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="M0.8 35.6 L18.4 21 L37.4 56.4 L36.6 86.6 L0.8 65 Z" stroke-width="6.4"/><path d="M18.4 21 L81.4 3.6 L98.8 38.6 L98.8 68 L36.6 86.6" fill="none" stroke-width="6.4"/><path d="M37.4 56.4 L98.8 38.6" fill="none" stroke-width="3.4"/></g><path d="M69.5 52 L83 48 L83 70.6 L69.5 74.6 Z" fill="currentColor"/></svg>bim/dev</a>
-    <div class="c mid s2"></div>
-    <a class="c act" href="#download">Скачать</a>
+  <a class="skip" href="#main" tabindex="0">К содержанию</a>
+  <header class="site-header frame" id="top">
+    <a class="brand" href="#top" aria-label="bim/dev — начало страницы">
+      <svg aria-hidden="true"><use href="#logo-mark"/></svg>
+    </a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="#how" data-ifc-select="Демонстрация">Как работает</a>
+      <a href="#features" data-ifc-select="Возможности">Возможности</a>
+      <a href="#contacts" data-ifc-select="Контакты">Контакты</a>
+    </nav>
+    <div class="header-actions">
+      <a class="button primary compact" href="#download" data-ifc-select="Загрузка"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Скачать</a>
+      <button class="theme" type="button" aria-label="Тёмная тема" aria-pressed="false" data-ifc-select="Тема" hidden>
+        <span class="theme-light"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></span>
+        <span class="theme-dark"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></span>
+      </button>
+    </div>
   </header>
 
-  <!-- ═══ Первый экран ═══ -->
-  <section class="g">
-    <div class="c s4 stage">
-      <!-- Форма из app/static/brand/mascot.svg. Два нижних щупальца в оригинале срезаны краем плашки — здесь дорисованы кончики. -->
-      <svg class="octo" id="octo" viewBox="-8 2 114 118" role="img" aria-label="Осьминог Coordinator">
-        <g class="whole">
-          <g fill="#101113">
-            <path class="arm arm-left" d="M45 56 C35 73 21 75 10 66 C3 61 -3 65 -4 72 C-5 83 7 87 19 83 C34 79 43 68 49 59 Z"/>
-            <path class="arm arm-down" d="M45 57 C44 77 32 87 21 93 C15 96 9 99 9 105 C9 111 18 112 26 107 C31 104 35 102 38 100 C51 89 56 73 57 59 Z"/>
-            <path class="arm arm-curl" d="M53 59 C59 73 64 84 56 103 C53 110 56 117 63 117 C70 117 73 110 71 103 C79 85 69 66 62 58 Z"/>
-            <path class="arm arm-right" d="M63 55 C80 57 93 72 98 85 C102 94 94 99 88 94 C81 90 85 78 72 68 C67 64 61 62 58 61 Z"/>
-            <path d="M36 12 C57 4 80 16 81 36 C83 50 73 63 57 64 C40 66 19 59 15 44 C9 29 19 17 36 12 Z"/>
-          </g>
-          <g class="lids" fill="#FFFFFF">
-            <g id="eyes">
-              <ellipse cx="49" cy="51" rx="6" ry="7.3"/>
-              <ellipse cx="70" cy="48" rx="4.6" ry="7" transform="rotate(10 70 48)"/>
-            </g>
-          </g>
-        </g>
-      </svg>
+  <main id="main" tabindex="-1">
+    <section class="hero frame" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="hero-lead">Правки в IFC <svg class="icon lead-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></p>
+        <div class="hero-selection" data-ifc-select="IfcSpace">
+          <h1 id="hero-title">Coordinator</h1>
+          <div class="selection-box" aria-hidden="true">
+            <span class="selection-tag">IfcSpace</span>
+            <span class="selection-handle"></span><span class="selection-handle"></span>
+            <span class="selection-handle"></span><span class="selection-handle"></span>
+            <span class="selection-cue">
+              <svg class="selection-cursor" viewBox="0 0 25 25" aria-hidden="true">
+                <path d="M3 2 21 14l-8 1.4L9 23Z"/>
+              </svg>
+            </span>
+          </div>
+        </div>
+        <p class="hero-line">Без переэкспорта</p>
+        <p class="hero-caption">BIM-инструмент для ЦИМ&nbsp;АГР</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#download" data-ifc-select="Загрузка"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Скачать бесплатно</a>
+          <a class="button secondary" href="#how" data-ifc-select="Демонстрация"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Как это работает</a>
+        </div>
+        <p class="platform"><svg class="icon" aria-hidden="true"><use href="#i-windows"/></svg>{{platform}}</p>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-stage" aria-hidden="true">
+          {{hero-art}}
+          <div class="float-card float-model" data-ifc-select="Вид IFC" data-ifc-follow>
+            <span class="float-label">IFC / 3D</span>
+            <svg class="float-model-drawing" viewBox="0 0 88 55">
+              <path d="m9 38 31-17 10 4 13-7 16 7v11L49 52 9 44Z"/>
+              <path d="m31 19 25-14 23 11v20L49 52l-18-8Z"/>
+              <path d="m31 19 18 9 30-12M49 28v24M9 38l20 7 10-5m10-2 30-15" fill="none"/>
+            </svg>
+          </div>
+          <div class="float-card float-notice" data-ifc-select="IfcSpace · 592" data-ifc-follow>
+            <span class="float-label">ПОМЕЩЕНИЕ 592</span>
+            <div class="float-notice-title"><svg class="icon"><use href="#i-check"/></svg><strong>Геометрия<br>восстановлена</strong></div>
+            <span class="float-rule"></span>
+          </div>
+        </div>
+        <div class="hero-tools">
+          <button class="motion-toggle" type="button" hidden>
+            <svg class="icon motion-pause-icon" aria-hidden="true"><use href="#i-pause"/></svg>
+            <svg class="icon motion-play-icon" aria-hidden="true"><use href="#i-play"/></svg>
+            <span class="motion-toggle-label">Включить движение</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="product" aria-label="Демонстрация и возможности">
+      <div class="proof-frame frame">
+        <div class="proof" id="how">
+          <div class="proof-copy">
+            <h2 id="how-title">Помещение<br class="only-wide"> не&nbsp;выгрузилось? <span>Один клик.</span></h2>
+            <p>Coordinator находит помещения без геометрии и восстанавливает объём прямо в IFC.</p>
+          </div>
+          <div class="comparison" role="group" aria-label="Помещение 592 до и после восстановления">
+            <figure class="recovery-panel">
+              <figcaption class="recovery-caption"><i class="before-dot" aria-hidden="true"></i><b>До</b> Только контур</figcaption>
+              <img class="recovery-scene" src="assets/ifc-before.webp" alt="Модель здания в Coordinator: у помещения 592 на четвёртом этаже есть только пунктирный контур на полу" width="1080" height="620" loading="lazy">
+            </figure>
+            <span class="compare-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>
+            <figure class="recovery-panel">
+              <figcaption class="recovery-caption"><i class="after-dot" aria-hidden="true"></i><b>После</b> Объём восстановлен</figcaption>
+              <img class="recovery-scene" src="assets/ifc-after.webp" alt="Та же модель: помещение 592 стало синим объёмом на всю высоту этажа" width="1080" height="620" loading="lazy">
+            </figure>
+          </div>
+        </div>
+      </div>
+
+      <div class="capability-zone">
+        <svg class="zone-wave" viewBox="0 0 1440 76" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 24C224 24 290 58 500 58S818 11 1008 11s282 28 432 28v37H0Z"/>
+        </svg>
+        <div class="features frame" id="features">
+          <div class="section-heading">
+            <div>
+              <h2>Возможности</h2>
+            </div>
+            <p>От проверки комплекта до сводного отчёта.</p>
+          </div>
+          <div class="feature-grid">
+            <article class="feature">
+              <h3>Сводный ТЭП<br> в Excel</h3>
+              <img class="feature-media" src="assets/ifc-tep.webp" alt="Модель здания, квартиры на всех этажах окрашены по зонам ТЭП" width="800" height="600" loading="lazy">
+            </article>
+            <article class="feature">
+              <h3>Проверка<br> комплекта</h3>
+              <img class="feature-media" src="assets/ifc-check.webp" alt="Модель здания, три элемента с ошибками выделены оранжевым" width="800" height="600" loading="lazy">
+            </article>
+            <article class="feature">
+              <h3>Две IFC<br> в одну</h3>
+              <img class="feature-media" src="assets/ifc-merge.webp" alt="Архитектурная и конструктивная модели совмещены в одном IFC" width="800" height="600" loading="lazy">
+            </article>
+            <article class="feature">
+              <h3>Подключите<br> своего агента</h3>
+              <img class="feature-media" src="assets/ifc-agent.webp" alt="Модель здания, по запросу агента выделены все окна главного фасада" width="800" height="600" loading="lazy">
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="download" id="download" aria-labelledby="download-title">
+      <div class="frame">
+        <div class="release">
+          <img class="release-icon" src="assets/mascot.svg" alt="" width="58" height="58">
+          <h2 id="download-title">Coordinator <span>v<span data-dl-text="coordinator.version">{{dl-version}}</span></span></h2>
+          <a class="button primary" href="{{dl-url}}" data-dl="coordinator"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Скачать</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contacts" aria-labelledby="contacts-title">
+    <div class="footer-inner frame">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="bim/dev — начало страницы">
+          <svg aria-hidden="true"><use href="#logo-mark"/></svg>
+        </a>
+      </div>
+      <div class="footer-contacts">
+        <h2 id="contacts-title">Контакты</h2>
+        {{contacts}}
+      </div>
     </div>
-  </section>
-  <section class="g word"><div class="c s4"><h1>Coordinator</h1></div></section>
-  <section class="g cta">
-    <div class="c s2 pad"><p class="phrase">Когда правки в&nbsp;IFC срочные, а&nbsp;на переэкспорт нет&nbsp;времени.</p></div>
-    <a class="c s2 dl-cell" data-dl="coordinator" href="https://github.com/nikolaikrasilnikov/Coordinator-releases/releases/latest"><b>Скачать для Windows</b><span>Бесплатно. Версия <span data-dl-text="coordinator.version">0.3.3</span>, <span data-dl-text="coordinator.size">149 МБ</span>.</span></a>
-  </section>
-
-  <!-- ═══ Рабочий цикл ═══ -->
-  <section class="g type">
-    <div class="c s3"><span class="big">Проверить</span></div>
-    <div class="c note">IDS, дубликаты и ТЭП по всему комплекту — одной кнопкой.</div>
-  </section>
-  <section class="g type">
-    <div class="c s2 mesh" aria-hidden="true"></div>
-    <div class="c s2"><span class="big">исправить</span></div>
-  </section>
-  <section class="g type">
-    <div class="c s3"><span class="big">и&nbsp;сдать</span></div>
-    <div class="c note">Без Revit и без переэкспорта.</div>
-  </section>
-
-  <!-- ═══ Манифест ═══ -->
-  <section class="g manifest">
-    <div class="c s3"><p>Я BIM-инженер и сам сдаю ЦИМ&nbsp;АГР. Делаю инструменты, которые возвращают вечера перед сдачей. Первый из них — Coordinator.</p></div>
-    <div class="c"></div>
-  </section>
-
-  <!-- ═══ Возможности ═══ -->
-  <section class="g skills">
-    <div class="c"><h3>Геометрия помещений</h3><p>Достраивает то, что не выгрузилось из Revit.</p></div>
-    <div class="c"><h3>Сводный ТЭП в&nbsp;Excel</h3><p>Весь комплект в одной таблице.</p></div>
-    <div class="c"><h3>Все проверки разом</h3><p>IDS на модели 60&nbsp;МБ — около трёх секунд.</p></div>
-    <div class="c"><h3>Две IFC в&nbsp;одну</h3><p>Объединение моделей перед сдачей.</p></div>
-  </section>
-
-  <!-- ═══ Восстановление ═══ -->
-  <section class="g sec">
-    <div class="c s3"><h2>Восстановление</h2></div>
-    <div class="c txt"><p>Coordinator находит помещения без геометрии и достраивает их прямо в IFC. Кнопка — «Восстановить и сохранить».</p></div>
-  </section>
-  <section class="g">
-    <figure class="c s2 shot"><img src="assets/zoom-before.png" width="700" height="475" alt="До: у помещения только контур"><figcaption>Было: только контур</figcaption></figure>
-    <figure class="c s2 shot"><img src="assets/zoom-after.png" width="700" height="475" alt="После: помещение восстановлено объёмом"><figcaption>Стало: объём на месте</figcaption></figure>
-  </section>
-
-  <!-- ═══ ТЭП ═══ -->
-  <section class="g sec">
-    <div class="c s3"><h2>ТЭП</h2></div>
-    <div class="c txt"><p>Геометрия, RUS_Area и XML сверяются между собой. Расхождения — на отдельном листе Excel.</p></div>
-  </section>
-  <section class="g">
-    <div class="c s4 tep"><img src="assets/shot-tep.png" width="1528" height="512" alt="Дашборд ТЭП с кнопкой Excel"></div>
-  </section>
-
-  <!-- ═══ Скачать ═══ -->
-  <section class="g sec" id="download">
-    <div class="c s3"><h2>Скачать</h2></div>
-    <div class="c txt"><p>Обновления приходят сами — новую версию Coordinator предложит установить при запуске.</p></div>
-  </section>
-  <section class="g">
-    <div class="c s2 pad prod">
-      <h3>Coordinator</h3>
-      <p>Проверка и срочные правки IFC для ЦИМ АГР.</p>
-      <div class="row"><a class="btn blue" data-dl="coordinator" href="https://github.com/nikolaikrasilnikov/Coordinator-releases/releases/latest">Скачать для Windows</a><span>Версия <span data-dl-text="coordinator.version">0.3.3</span> от <span data-dl-text="coordinator.date">02.12.2026</span>, Windows 10 и 11</span></div>
-      <p class="sha">SHA-256: <code data-dl-text="coordinator.sha256">c046adfea252acdec11ede3fa233006da6588e1169ce1c1979eb1458af9fc2aa</code></p>
-    </div>
-    <div class="c s2 pad prod">
-      <h3>Что нужно</h3>
-      <p>Windows 10 или 11, 64-бит. Модели обрабатываются на вашем компьютере и никуда не отправляются.</p>
-      <div class="row"><a class="btn line" data-dl-release="coordinator" href="https://github.com/nikolaikrasilnikov/Coordinator-releases/releases/latest">Что нового в версии</a></div>
-    </div>
-  </section>
-
-  <footer class="g foot">
-    <div class="c">© 2026 bim/dev</div>
-    <a class="c" href="#">Telegram</a>
-    <a class="c" href="#">YouTube</a>
-    <a class="c" href="#">Instagram</a>
   </footer>
-</div>
-
-<script>
-  // Глаза следят за курсором — движение в ответ на действие человека.
-  const octo = document.getElementById("octo"), eyes = document.getElementById("eyes");
-  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    window.addEventListener("pointermove", (e) => {
-      const r = octo.getBoundingClientRect();
-      const cx = r.left + r.width * .52, cy = r.top + r.height * .42;
-      const dx = Math.max(-1, Math.min(1, (e.clientX - cx) / (r.width * .8)));
-      const dy = Math.max(-1, Math.min(1, (e.clientY - cy) / (r.height * .8)));
-      eyes.setAttribute("transform", `translate(${(dx * 3).toFixed(2)} ${(dy * 2.2).toFixed(2)})`);
-    }, { passive: true });
-  }
-</script>
-<script src="js/downloads.js" defer></script>
 </body>
 </html>

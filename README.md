@@ -1,52 +1,41 @@
 # Сайт bim/dev
 
-Статический сайт bim/dev. На нём одна актуальная версия Coordinator.
+Статический сайт bim/dev с одной актуальной версией Coordinator.
 
 - **Адрес:** https://bimdevopen.github.io/ — GitHub Pages, организация `bimdevopen`.
-- **Установщик:** берётся из GitHub Releases в `nikolaikrasilnikov/Coordinator-releases`.
-
-Сайт сам показывает актуальную версию, дату, размер и SHA-256. Номер версии и ссылки руками менять не нужно.
+- **Дизайн:** вёрстка из [VladChok/bimdev-website](https://github.com/VladChok/bimdev-website) с правками владельца.
+- **Установщик:** берётся из GitHub Releases в `nikolaikrasilnikov/Coordinator-releases`. Номер версии и ссылку руками менять не нужно.
 
 ## Как это устроено
 
 ```
-site/                    ← всё, что публикуется (папка = корень сайта)
-  index.html             ← страница; кнопки размечены атрибутами data-dl
-  assets/                ← картинки, шрифт Manrope, маскот
-  js/downloads.js        ← подставляет версию и ссылку
-  downloads.json         ← собирается автоматически при публикации
-downloads.config.json    ← откуда брать установщик
-scripts/update_downloads.py  ← собирает site/downloads.json из GitHub Releases
-.github/workflows/pages.yml  ← публикация на GitHub Pages
+site/                     ← исходники страницы
+  index.html              ← шаблон; {{…}} заполняет сборка
+  styles.css, *.js        ← стили, движение, выделение IFC, тема
+  hero.svg                ← маскот в каске
+  product.mjs             ← платформа и контакты (Telegram)
+  downloads.js            ← в браузере подставляет свежую версию из GitHub
+  assets/                 ← шрифты, каска, рендеры здания ifc-*.webp
+scripts/update_downloads.py ← пишет site/downloads.json из GitHub Releases
+scripts/build.mjs         ← собирает dist/ (версия и ссылка — из downloads.json)
+scripts/preview.mjs       ← локальный просмотр: npm run preview → http://127.0.0.1:4177/
+tools/render-studio.html  ← сцены для рендеров ifc-*.webp (three.js)
+.github/workflows/pages.yml ← сборка и публикация
 ```
-
-**Когда сайт обновляется:**
 
 | Событие | Что происходит |
 |---|---|
 | `git push` в `main` | Сайт пересобирается и публикуется за 1–2 минуты |
 | Раз в 6 часов | Сборка подтягивает последнюю версию установщика |
-| Посетитель открыл страницу | Браузер проверяет последний релиз через GitHub API, поэтому новая версия видна сразу после выпуска |
+| Посетитель открыл страницу | Браузер сверяет последний релиз через GitHub API, новая версия видна сразу |
 
-Установщики в этот репозиторий не кладутся. Выпуск Coordinator по-прежнему делает `release.yml` в основном репозитории. Как только там появится новый релиз, сайт покажет его сам.
+Кнопки скачивания размечены `data-dl="coordinator"`, номер версии — `data-dl-text="coordinator.version"`. При правке вёрстки эти атрибуты нужно сохранить.
 
-## Как подключить свою вёрстку
+## Рендеры здания
 
-Положите готовые `index.html` и картинки в `site/`. На кнопках и текстах оставьте атрибуты:
-
-| Атрибут | Что делает |
-|---|---|
-| `data-dl="coordinator"` | Ссылка на установщик (в `href` — запасная ссылка на страницу релизов) |
-| `data-dl-text="coordinator.version"` | Подставляет поле: `version`, `date`, `size`, `sha256`, `file` |
-| `data-dl-release="coordinator"` | Ссылка на страницу релиза (что нового) |
-| `<script src="js/downloads.js" defer></script>` | Подключается перед `</body>` |
-
-Для будущих продуктов в `downloads.js` уже есть `data-dl-if` и `data-dl-missing`: показать или скрыть элемент в зависимости от того, есть ли установщик. Сейчас они не используются.
+Картинки в «Как работает» и «Возможностях» — рендеры условного здания в стиле вьюпорта Coordinator. Чтобы перерисовать: положить рядом с `tools/render-studio.html` папку `three/` (файлы `three.module.js`, `three.core.js` и `lines/` из `app/static/vendor/three` Coordinator), открыть через локальный сервер `render-studio.html?s=before&w=1080&h=620` (сцены `before`, `after` 1080×620; `tep`, `check`, `merge`, `agent` 800×600) и сохранить снимок в `site/assets/ifc-<сцена>.webp`.
 
 ## Позже
 
-- **Свой домен** (например, `bimdev.ru`):
-  1. добавить файл `site/CNAME` с доменом;
-  2. в DNS прописать записи GitHub Pages;
-  3. HTTPS включается бесплатно.
-- **Неактивный репозиторий.** GitHub отключает расписание в workflow после 60 дней без изменений. Живая проверка в браузере продолжит работать, но пересборку иногда стоит запускать вручную: **Actions → Публикация сайта → Run workflow**.
+- **Свой домен:** файл `site/CNAME` с доменом, записи GitHub Pages в DNS, HTTPS бесплатно. В `build.mjs` добавить `CNAME` в список копируемых файлов.
+- **Неактивный репозиторий:** после 60 дней без коммитов GitHub отключает расписание. Живая проверка в браузере продолжит работать; пересборку можно запустить вручную: **Actions → Публикация сайта → Run workflow**.

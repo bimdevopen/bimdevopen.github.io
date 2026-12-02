@@ -1,0 +1,99 @@
+<svg class="art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 580" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="facade" x2="0" y2="1">
+      <stop stop-color="var(--blueprint)" stop-opacity=".21"/>
+      <stop offset="1" stop-color="var(--blueprint)" stop-opacity=".04"/>
+    </linearGradient>
+    <linearGradient id="site-plane" x2="1" y2=".3">
+      <stop stop-color="var(--blueprint)" stop-opacity=".03"/>
+      <stop offset=".58" stop-color="var(--blueprint)" stop-opacity=".17"/>
+      <stop offset="1" stop-color="var(--blueprint)" stop-opacity=".04"/>
+    </linearGradient>
+    <linearGradient id="ifc-tile" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#6c81ff"/>
+      <stop offset="1" stop-color="#2947ef"/>
+    </linearGradient>
+  </defs>
+
+  <g class="survey" fill="none" stroke="var(--blueprint)">
+    <path d="M54 511H622M88 86H611M86 65V537M604 69V534M44 360h580M482 106v385" opacity=".45" stroke-dasharray="3 5"/>
+    <path d="M620 449v74h-71M71 128V74h54m442 22h-81m0-4v8m16-6v4m16-4v4m16-4v4m16-4v4m17-6v8" opacity=".8"/>
+    <g opacity=".8">
+      <circle cx="86" cy="86" r="8"/><path d="M72 86h28m-14-14v28"/>
+      <circle cx="603" cy="511" r="8"/><path d="M589 511h28m-14-14v28"/>
+      <path d="M66 342v45m-5-45h11m-11 45h11M109 529h63m-63-4v8m63-8v8"/>
+    </g>
+  </g>
+
+  <path d="m54 478 239-134 272-35 63 61-137 127-298 44z" fill="url(#site-plane)"/>
+  <path d="m68 478 226-116 318-36m-412 214 275-53 148-106" fill="none" stroke="var(--blueprint)" stroke-opacity=".43" stroke-dasharray="2 5"/>
+  <g class="blueprint" fill="url(#facade)" stroke="var(--blueprint)" stroke-width="1.15" stroke-linejoin="round">
+    <path d="M93 497v-51l85-37 93 40v48z"/>
+    <path d="M177 497v-97l126-58 103 45v110z"/>
+    <path d="M278 497V365l142-80 126 51v161z"/>
+    <path d="M421 497v-88l100-55 81 36v107z"/>
+    <g fill="none" opacity=".65">
+      <path d="M178 409v88m-85-30 85-37 93 40m-155-34v61m19-69v69m21-79v79m43-79v79m19-70v70m20-62v62"/>
+      <path d="M303 342v155m-126-75 126-57 103 44m-229 34 126-57 103 44m-206-40v107m25-119v119m25-130v130m25-142v142"/>
+      <path d="M420 285v212m-142-109 142-79 126 51m-268 50 142-79 126 52m-268 50 142-80 126 52m-246-53v145m24-159v159m24-172v172m24-186v186m24-200v200m49-202v202m25-192v192m25-181v181m25-172v172"/>
+      <path d="M521 354v143m-100-66 100-55 81 36m-181 40 100-54 81 35m-159-36v100m24-113v113m24-127v127m52-133v133m22-123v123m22-114v114"/>
+    </g>
+  </g>
+
+  <g class="mascot" transform="translate(140 72) scale(3.93)">
+    <g class="mascot-body">
+      <g class="mascot-mirror" transform="translate(96 0) scale(-1 1)">
+        <g fill="#101113">
+          <path class="arm arm-left" d="M45 56 C35 73 21 75 10 66 C3 61 -3 65 -4 72 C-5 83 7 87 19 83 C34 79 43 68 49 59 Z">
+            <animate attributeName="d" begin="indefinite" dur="8.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.32;.69;1"
+              keySplines=".38 0 .48 1;.44 0 .56 1;.38 0 .62 1"
+              values="M45 56 C35 73 21 75 10 66 C3 61 -3 65 -4 72 C-5 83 7 87 19 83 C34 79 43 68 49 59 Z;
+                M45 56 C35 73 20 76 9 63 C2 56 -4 61 -5 68 C-7 80 5 86 19 83 C34 80 43 68 49 59 Z;
+                M45 56 C35 73 23 74 12 68 C5 64 -1 68 -2 75 C-2 86 9 88 21 84 C35 79 43 68 49 59 Z;
+                M45 56 C35 73 21 75 10 66 C3 61 -3 65 -4 72 C-5 83 7 87 19 83 C34 79 43 68 49 59 Z"/>
+          </path>
+          <path class="arm arm-down" d="M45 57 C44 77 32 87 21 93 C15 96 9 99 9 105 C9 111 18 112 26 107 C31 104 35 102 38 100 C51 89 56 73 57 59 Z">
+            <animate attributeName="d" begin="indefinite" dur="9.7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.43;.77;1"
+              keySplines=".44 0 .54 1;.43 0 .56 1;.39 0 .63 1"
+              values="M45 57 C44 77 32 87 21 93 C15 96 9 99 9 105 C9 111 18 112 26 107 C31 104 35 102 38 100 C51 89 56 73 57 59 Z;
+                M45 57 C44 77 31 88 19 95 C13 98 6 100 6 106 C6 112 15 113 24 108 C30 105 34 102 38 100 C51 89 56 73 57 59 Z;
+                M45 57 C44 77 33 87 23 91 C17 94 12 98 12 104 C12 110 21 111 28 106 C32 103 36 101 39 99 C51 89 56 73 57 59 Z;
+                M45 57 C44 77 32 87 21 93 C15 96 9 99 9 105 C9 111 18 112 26 107 C31 104 35 102 38 100 C51 89 56 73 57 59 Z"/>
+          </path>
+          <path class="arm arm-curl" d="M53 59 C59 73 64 84 56 103 C53 110 56 117 63 117 C70 117 73 110 71 103 C79 85 69 66 62 58 Z">
+            <animate attributeName="d" begin="indefinite" dur="10.2s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;.79;1"
+              keySplines=".42 0 .55 1;.43 0 .57 1;.39 0 .6 1"
+              values="M53 59 C59 73 64 84 56 103 C53 110 56 117 63 117 C70 117 73 110 71 103 C79 85 69 66 62 58 Z;
+                M53 59 C59 73 66 86 60 104 C58 111 61 117 68 116 C75 115 77 108 75 102 C81 83 69 66 62 58 Z;
+                M53 59 C59 73 63 83 54 102 C50 109 53 116 60 117 C67 118 70 111 69 104 C78 86 69 66 62 58 Z;
+                M53 59 C59 73 64 84 56 103 C53 110 56 117 63 117 C70 117 73 110 71 103 C79 85 69 66 62 58 Z"/>
+          </path>
+          <path class="arm arm-right" d="M63 55 C80 57 93 72 98 85 C102 94 94 99 88 94 C81 90 85 78 72 68 C67 64 61 62 58 61 Z">
+            <animate attributeName="d" begin="indefinite" dur="8.3s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.31;.68;1"
+              keySplines=".38 0 .52 1;.45 0 .59 1;.38 0 .62 1"
+              values="M63 55 C80 57 93 72 98 85 C102 94 94 99 88 94 C81 90 85 78 72 68 C67 64 61 62 58 61 Z;
+                M63 55 C80 57 95 70 101 82 C105 90 98 96 91 92 C83 88 85 77 72 68 C67 64 61 62 58 61 Z;
+                M63 55 C80 57 92 74 96 88 C100 97 92 101 86 96 C79 91 84 79 72 68 C67 64 61 62 58 61 Z;
+                M63 55 C80 57 93 72 98 85 C102 94 94 99 88 94 C81 90 85 78 72 68 C67 64 61 62 58 61 Z"/>
+          </path>
+          <path d="M36 12 C57 4 80 16 81 36 C83 50 73 63 57 64 C40 66 19 59 15 44 C9 29 19 17 36 12 Z" stroke="none"/>
+        </g>
+        <g class="lids" fill="#fff">
+          <g class="eyes">
+            <ellipse cx="49" cy="51" rx="6" ry="7.3"/>
+            <ellipse cx="70" cy="48" rx="4.6" ry="7" transform="rotate(10 70 48)"/>
+          </g>
+        </g>
+      </g>
+      <image class="hardhat" href="assets/bimdev-hardhat.webp" x="8" y="-16.4" width="83.5" height="57.24"/>
+    </g>
+  </g>
+
+  <g transform="translate(98 150) rotate(-14)">
+    <g class="art-tile">
+      <rect x="2" y="5" width="92" height="57" rx="11" fill="#23315c" opacity=".83"/>
+      <rect width="92" height="57" rx="11" fill="url(#ifc-tile)" stroke="#a6b4ff"/>
+      <text x="46" y="39" text-anchor="middle" fill="#fff" font-size="30" font-weight="800">IFC</text>
+    </g>
+  </g>
+</svg>
