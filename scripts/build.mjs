@@ -26,6 +26,25 @@ function renderContacts({ telegram }) {
   return `<a class="telegram" href="${escape(url.href)}" target="_blank" rel="noopener">Telegram</a>`;
 }
 
+// Счётчик Яндекс Метрики. Цели: «download» — нажали «Скачать», «telegram» — перешли в канал.
+function renderMetrika({ metrika }) {
+  if (!metrika) return '';
+  if (!/^\d{5,12}$/.test(String(metrika))) throw new Error('Номер счётчика Метрики — только цифры');
+  const id = String(metrika);
+  return `<script>
+    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();
+    for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}
+    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+    (window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=${id}','ym');
+    ym(${id},'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:'dataLayer',referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});
+    document.addEventListener('click',function(e){
+      var a=e.target.closest&&e.target.closest('a');if(!a)return;
+      if(a.hasAttribute('data-dl'))ym(${id},'reachGoal','download');
+      else if(a.classList.contains('telegram'))ym(${id},'reachGoal','telegram');
+    });
+  </script>`;
+}
+
 // Актуальный установщик: из downloads.json, если его уже собрали, иначе ссылка на страницу релизов.
 async function installer() {
   const fallback = { version: '', url: 'https://github.com/nikolaikrasilnikov/Coordinator-releases/releases/latest' };
@@ -49,6 +68,7 @@ export async function build() {
   const values = {
     platform: escape(product.platform),
     contacts: renderContacts(product),
+    metrika: renderMetrika(product),
     'hero-art': art.trim(),
     'room-before': roomBefore.trim(),
     'room-after': roomAfter.trim(),
