@@ -74,23 +74,39 @@ function mountRace(race) {
   replay.addEventListener('click', play);
 }
 
+// Каждая строка таблицы появляется, когда до неё доходит прокрутка: строка
+// проявляется из размытия, полоса «время 0.3.3» сжимается до доли 0.3.4,
+// множитель отсчитывается от 1×. Строки, вошедшие в экран вместе, идут лесенкой.
+function countUp(node, delay) {
+  const places = decimals(node.dataset.count);
+  const to = Number(node.dataset.count.replace(',', '.'));
+  const fmt = new Intl.NumberFormat('ru-RU', { minimumFractionDigits: places, maximumFractionDigits: places });
+  node.textContent = fmt.format(1);
+  let start;
+  const step = now => {
+    start ??= now + delay;
+    const share = Math.max(0, Math.min(1, (now - start) / 1300));
+    node.textContent = fmt.format(1 + (to - 1) * (1 - Math.pow(1 - share, 4)));
+    if (share < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
 function mountTable(table) {
-  const counters = [...table.querySelectorAll('[data-count]')].map(node => {
-    const places = decimals(node.dataset.count);
-    return { node, to: Number(node.dataset.count.replace(',', '.')), fmt: new Intl.NumberFormat('ru-RU', { minimumFractionDigits: places, maximumFractionDigits: places }) };
-  });
+  const rows = [...table.tBodies[0].rows];
   table.dataset.anim = 'ready';
-  onceVisible(table, .2, () => {
-    table.dataset.anim = 'shown';
-    const start = performance.now();
-    const step = now => {
-      const share = Math.min(1, (now - start) / 1400);
-      const eased = 1 - Math.pow(1 - share, 3);
-      for (const c of counters) c.node.textContent = c.fmt.format(1 + (c.to - 1) * eased);
-      if (share < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  });
+  for (const row of rows) row.querySelector('[data-count]').textContent = '1';
+  const seen = new IntersectionObserver(entries => {
+    const entering = entries.filter(entry => entry.isIntersecting).map(entry => entry.target);
+    entering.sort((a, b) => a.rowIndex - b.rowIndex).forEach((row, k) => {
+      seen.unobserve(row);
+      const delay = Math.min(k, 5) * 90;
+      row.style.setProperty('--d', `${delay}ms`);
+      row.setAttribute('data-shown', '');
+      countUp(row.querySelector('[data-count]'), delay + 300);
+    });
+  }, { rootMargin: '0px 0px -12% 0px', threshold: .35 });
+  for (const row of rows) seen.observe(row);
 }
 
 function mountMop(figure) {
