@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Coordinator — бесплатный инструмент bim/dev для проверки и исправления IFC перед сдачей ЦИМ АГР.">
-  <title>Coordinator — правки в IFC без переэкспорта | bim/dev</title>
-  <meta property="og:title" content="Coordinator — правки в IFC без переэкспорта">
+  <meta name="description" content="Coordinator — бесплатная проверка IFC для ЦИМ АГР: IDS, дубликаты и ТЭП всего комплекта. Новая версия проверяет в 3 раза быстрее.">
+  <title>Coordinator — проверка IFC для ЦИМ АГР в 3 раза быстрее | bim/dev</title>
+  <meta property="og:title" content="Coordinator — проверка IFC в 3 раза быстрее">
   <meta property="og:description" content="BIM-инструмент для ЦИМ АГР от bim/dev. Бесплатно для Windows.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://bimdevopen.github.io/">
@@ -66,7 +66,7 @@
       <svg aria-hidden="true"><use href="#logo-mark"/></svg>
     </a>
     <nav class="nav" aria-label="Основная навигация">
-      <a href="#how" data-ifc-select="Демонстрация">Как работает</a>
+      <a href="#speed" data-ifc-select="Замер">Скорость</a>
       <a href="#features" data-ifc-select="Возможности">Возможности</a>
       <a href="#contacts" data-ifc-select="Контакты">Контакты</a>
     </nav>
@@ -82,11 +82,11 @@
   <main id="main" tabindex="-1">
     <section class="hero frame" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="hero-lead">Правки в IFC <svg class="icon lead-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></p>
-        <div class="hero-selection" data-ifc-select="IfcSpace">
+        <p class="hero-lead">Проверка IFC <svg class="icon lead-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></p>
+        <div class="hero-selection" data-ifc-select="IfcProject">
           <h1 id="hero-title">Coordinator</h1>
           <div class="selection-box" aria-hidden="true">
-            <span class="selection-tag">IfcSpace</span>
+            <span class="selection-tag">IfcProject</span>
             <span class="selection-handle"></span><span class="selection-handle"></span>
             <span class="selection-handle"></span><span class="selection-handle"></span>
             <span class="selection-cue">
@@ -96,11 +96,11 @@
             </span>
           </div>
         </div>
-        <p class="hero-line">Без переэкспорта</p>
+        <p class="hero-line">в&nbsp;3&nbsp;раза быстрее</p>
         <p class="hero-caption">BIM-инструмент для ЦИМ&nbsp;АГР</p>
         <div class="hero-actions">
           <a class="button primary" href="#download" data-ifc-select="Загрузка"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Скачать бесплатно</a>
-          <a class="button secondary" href="#how" data-ifc-select="Демонстрация"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Как это работает</a>
+          <a class="button secondary" href="#speed" data-ifc-select="Замер"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Смотреть замер</a>
         </div>
         <p class="platform"><svg class="icon" aria-hidden="true"><use href="#i-windows"/></svg>{{platform}}</p>
       </div>
@@ -115,9 +115,9 @@
               <path d="m31 19 18 9 30-12M49 28v24M9 38l20 7 10-5m10-2 30-15" fill="none"/>
             </svg>
           </div>
-          <div class="float-card float-notice" data-ifc-select="IfcSpace · 592" data-ifc-follow>
-            <span class="float-label">ПОМЕЩЕНИЕ 592</span>
-            <div class="float-notice-title"><svg class="icon"><use href="#i-check"/></svg><strong>Геометрия<br>восстановлена</strong></div>
+          <div class="float-card float-notice" data-ifc-select="Полная проверка" data-ifc-follow>
+            <span class="float-label">ПОЛНАЯ ПРОВЕРКА</span>
+            <div class="float-notice-title"><svg class="icon"><use href="#i-check"/></svg><strong>8,6&nbsp;с<br>вместо 26,3</strong></div>
             <span class="float-rule"></span>
           </div>
         </div>
@@ -131,33 +131,39 @@
       </div>
     </section>
 
-    <section class="product" aria-label="Демонстрация и возможности">
-      <div class="proof-frame frame">
-        <div class="proof" id="how">
-          <div class="proof-copy">
-            <h2 id="how-title">Помещение<br class="only-wide"> не&nbsp;выгрузилось? <span>Один клик.</span></h2>
-            <p>Coordinator находит помещения без геометрии и восстанавливает объём прямо в IFC.</p>
+    <section class="bench-zone" id="speed" aria-labelledby="speed-title">
+      <div class="bench frame" data-bench>
+        <div class="bench-head">
+          <h2 id="speed-title">Полная проверка <span>за&nbsp;8,6&nbsp;секунды</span></h2>
+          <p>Coordinator 0.3.4 проверяет тот же комплект IFC втрое быстрее прежней версии: 11&nbsp;проверок IDS, дубликатов и&nbsp;ТЭП.</p>
+        </div>
+        <div class="race" role="img" aria-label="Замер полной проверки одного комплекта IFC: версия 0.3.4 — 8,6 секунды, версия 0.3.3 — 26,3 секунды">
+          <div class="race-row race-new" data-race="8.55" style="--w: 32.5%">
+            <span class="race-name">0.3.4</span>
+            <span class="race-track"><span class="race-bar"></span></span>
+            <span class="race-time"><b data-race-time>8,6</b>&nbsp;с<svg class="icon race-done" aria-hidden="true"><use href="#i-check"/></svg></span>
           </div>
-          <div class="comparison" role="group" aria-label="Помещение 592 до и после восстановления">
-            <figure class="recovery-panel">
-              <figcaption class="recovery-caption"><i class="before-dot" aria-hidden="true"></i><b>До</b> Только контур</figcaption>
-              <div class="recovery-scene" role="img" aria-label="Здание из двух этажей: у помещения 592 на первом этаже есть только пунктирный контур на полу">
-                <img src="assets/ifc-building.webp" alt="" width="1080" height="620" loading="lazy">
-                {{room-before}}
-              </div>
-            </figure>
-            <span class="compare-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>
-            <figure class="recovery-panel">
-              <figcaption class="recovery-caption"><i class="after-dot" aria-hidden="true"></i><b>После</b> Объём восстановлен</figcaption>
-              <div class="recovery-scene" role="img" aria-label="То же здание: помещение 592 стало голубым объёмом на всю высоту этажа">
-                <img src="assets/ifc-building.webp" alt="" width="1080" height="620" loading="lazy">
-                {{room-after}}
-              </div>
-            </figure>
+          <div class="race-row race-old" data-race="26.3" style="--w: 100%">
+            <span class="race-name">0.3.3</span>
+            <span class="race-track"><span class="race-bar"></span></span>
+            <span class="race-time"><b data-race-time>26,3</b>&nbsp;с</span>
+          </div>
+          <div class="race-foot">
+            <p class="race-ratio"><b>3,1×</b> быстрее на&nbsp;том&nbsp;же&nbsp;комплекте</p>
+            <button class="race-replay" type="button" data-race-replay hidden><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Повторить замер</button>
           </div>
         </div>
+        <ul class="bench-stats">
+          <li><span class="stat-value"><small>до</small> <b data-count="67">67</b>×</span><span class="stat-name">IDS-проверка</span><span class="stat-note">быстрее ifctester, результаты совпадают на&nbsp;всех спецификациях АГР</span></li>
+          <li><span class="stat-value"><small>до</small> <b data-count="35">35</b>×</span><span class="stat-name">Свойства модели</span><span class="stat-note">чтение и&nbsp;правка параметров без ожидания</span></li>
+          <li><span class="stat-value"><small>до</small> <b data-count="25">25</b>×</span><span class="stat-name">Поиск дубликатов</span><span class="stat-note">точное сравнение структуры элементов</span></li>
+          <li><span class="stat-value"><b data-count="16">16</b> <small>потоков</small></span><span class="stat-name">Расчёт ТЭП</span><span class="stat-note">помещения считаются параллельно на&nbsp;всех ядрах</span></li>
+        </ul>
+        <p class="bench-source">Замеры автора на&nbsp;реальном комплекте IFC. Время на&nbsp;анимации сжато.</p>
       </div>
+    </section>
 
+    <section class="product" aria-label="Возможности">
       <div class="capability-zone">
         <svg class="zone-wave" viewBox="0 0 1440 76" preserveAspectRatio="none" aria-hidden="true">
           <path d="M0 24C224 24 290 58 500 58S818 11 1008 11s282 28 432 28v37H0Z"/>
@@ -167,9 +173,40 @@
             <div>
               <h2>Возможности</h2>
             </div>
-            <p>От проверки комплекта до сводного отчёта.</p>
+            <p>Всё, что нужно для сдачи комплекта ЦИМ&nbsp;АГР.</p>
           </div>
           <div class="feature-grid">
+            <article class="feature">
+              <h3>Проверка<br> комплекта</h3>
+              <p>IDS, дубликаты и ТЭП сразу по всем моделям одной кнопкой.</p>
+              <div class="feature-media feature-check">
+                <svg class="feature-ink" viewBox="0 0 260 105" aria-hidden="true">
+                  <path d="m129 62 65-39 52 25-65 39z" class="iso-guide"/>
+                  <path d="m154 58 40-23 32 15-39 24z" class="iso-side"/>
+                  <path d="m180 53 9 5 19-11" class="iso-signal"/>
+                  <path d="M154 64v13m72-19v13M187 80v13" class="iso-guide"/>
+                </svg>
+                <a class="feature-capture capture" href="assets/shot-check.webp" data-capture="Проверка ТЭП в Coordinator" aria-label="Открыть скриншот проверки ТЭП">
+                  <img src="assets/shot-check.webp" alt="Панель Coordinator: критических ошибок ТЭП — 0" width="870" height="108" loading="lazy">
+                  <span class="zoom"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
+                </a>
+              </div>
+            </article>
+            <article class="feature">
+              <h3>Свежие IDS<br> экспертизы</h3>
+              <p>Требования к ЦИМ АР от 01.12.26 и ПС по Приложению&nbsp;2 уже встроены.</p>
+              <div class="feature-media feature-ids">
+                <svg class="feature-ink" viewBox="0 0 260 105" aria-hidden="true">
+                  <path d="m132 66 60-35 56 26-60 35z" class="iso-guide"/>
+                  <path d="m160 60 36-21 32 15-36 21z" class="iso-side"/>
+                  <path d="m170 58 30-17m-22 21 30-17m-22 21 18-10" class="iso-outline"/>
+                </svg>
+                <dl class="spec-list">
+                  <div><dt>АР 01.12.26</dt><dd><b>269</b> свойств</dd></div>
+                  <div><dt>ПС, прил. 2</dt><dd><b>83</b> свойства</dd></div>
+                </dl>
+              </div>
+            </article>
             <article class="feature">
               <h3>Сводный ТЭП<br> в Excel</h3>
               <p>ТЭП всех моделей в одной таблице.</p>
@@ -186,19 +223,15 @@
               </div>
             </article>
             <article class="feature">
-              <h3>Проверка<br> комплекта</h3>
-              <p>IDS, дубликаты и ТЭП сразу по всем моделям.</p>
-              <div class="feature-media feature-check">
+              <h3>Свойства<br> прямо в IFC</h3>
+              <p>Правьте параметры без переэкспорта из Revit.</p>
+              <div class="feature-media feature-props">
                 <svg class="feature-ink" viewBox="0 0 260 105" aria-hidden="true">
-                  <path d="m129 62 65-39 52 25-65 39z" class="iso-guide"/>
-                  <path d="m154 58 40-23 32 15-39 24z" class="iso-side"/>
-                  <path d="m180 53 9 5 19-11" class="iso-signal"/>
-                  <path d="M154 64v13m72-19v13M187 80v13" class="iso-guide"/>
+                  <path d="m118 64 62-36 62 29-62 36z" class="iso-guide"/>
+                  <path d="m158 62 34-20 34 16-34 20z" class="iso-side"/>
+                  <path d="m201 41 13-8 6 3-13 8z" class="iso-face"/>
                 </svg>
-                <a class="feature-capture capture" href="assets/shot-repaired.webp" data-capture="Проверка ТЭП после восстановления" aria-label="Открыть скриншот проверки ТЭП после восстановления">
-                  <img src="assets/shot-repaired.webp" alt="В панели Coordinator после восстановления показано 0 критических ошибок ТЭП" width="870" height="108" loading="lazy">
-                  <span class="zoom"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
-                </a>
+                <div class="prompt"><span class="prompt-label">IfcSpace</span><p>RUS_Name <span aria-hidden="true">›</span> Кладовая</p></div>
               </div>
             </article>
             <article class="feature">

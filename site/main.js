@@ -1,5 +1,6 @@
 import { mountIfcSelection } from './ifc-selection.js';
 import { mountMotion } from './motion.js';
+import { mountBench } from './bench.js';
 
 const root = document.documentElement;
 const theme = document.querySelector('.theme');
@@ -66,7 +67,9 @@ mountMotion({
   hero,
   art: hero.querySelector('.art'),
   title,
-  proof: document.querySelector('.comparison'),
   control: hero.querySelector('.motion-toggle'),
   selection
 });
+
+const bench = document.querySelector('[data-bench]');
+if (bench) mountBench(bench);

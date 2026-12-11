@@ -15,13 +15,11 @@ site/                     ← исходники страницы
   hero.svg                ← маскот в каске
   product.mjs             ← платформа и контакты (Telegram)
   downloads.js            ← в браузере подставляет свежую версию из GitHub
-  room-before.svg, room-after.svg ← слой помещения с анимацией поверх рендера
-  assets/                 ← шрифты, каска, скриншоты, рендер здания ifc-building.webp
+  bench.js                ← анимированный замер скорости (блок «Скорость»)
+  assets/                 ← шрифты, каска, скриншоты
 scripts/update_downloads.py ← пишет site/downloads.json из GitHub Releases
 scripts/build.mjs         ← собирает dist/ (версия и ссылка — из downloads.json)
 scripts/preview.mjs       ← локальный просмотр: npm run preview → http://127.0.0.1:4177/
-tools/render-studio.html  ← сцена рендера здания (three.js)
-tools/room_overlay.py     ← слои помещения из tools/room.json
 .github/workflows/pages.yml ← сборка и публикация
 ```
 
@@ -33,13 +31,6 @@ tools/room_overlay.py     ← слои помещения из tools/room.json
 
 Кнопки скачивания размечены `data-dl="coordinator"`, номер версии — `data-dl-text="coordinator.version"`. При правке вёрстки эти атрибуты нужно сохранить.
 
-## Схема «до/после»
+## Замер скорости
 
-Под схемой — один рендер здания в два этажа в стиле вьюпорта Coordinator (`assets/ifc-building.webp`). Помещение поверх — векторный слой (`site/room-*.svg`) с анимацией из исходных схем: бегущий штрих по контуру «до», заливка и подъём света «после».
-
-Перерисовать: положить рядом с `tools/render-studio.html` папку `three/` (`three.module.js`, `three.core.js` и `lines/` из `app/static/vendor/three` Coordinator), открыть через локальный сервер `render-studio.html?w=1080&h=620`, сохранить снимок в `site/assets/ifc-building.webp`, текст из `<pre id="room">` — в `tools/room.json`, затем `python tools/room_overlay.py`.
-
-## Позже
-
-- **Свой домен:** файл `site/CNAME` с доменом, записи GitHub Pages в DNS, HTTPS бесплатно. В `build.mjs` добавить `CNAME` в список копируемых файлов.
-- **Неактивный репозиторий:** после 60 дней без коммитов GitHub отключает расписание. Живая проверка в браузере продолжит работать; пересборку можно запустить вручную: **Actions → Публикация сайта → Run workflow**.
+Блок сразу под первым экраном. Цифры — из журнала изменений Coordinator 0.3.4: полная проверка комплекта (11 проверок) 26,3 с в 0.3.3 и 8,55 с в 0.3.4; IDS до 67× быстрее ifctester, свойства до 35×, дубликаты до 25×, ТЭП до 16 потоков. В HTML стоит итог замера (без JavaScript и при «уменьшить движение»); `site/bench.js` проигрывает гонку, когда блок попадает в экран. Новые замеры — поменять `data-race` у строк и `data-count` у карточек в `site/index.html`.

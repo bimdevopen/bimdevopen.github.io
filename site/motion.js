@@ -13,7 +13,7 @@ function withinViewport(element) {
   return rect.bottom > 0 && rect.top < innerHeight;
 }
 
-export function mountMotion({ hero, art, title, proof, control, selection }) {
+export function mountMotion({ hero, art, title, control, selection }) {
   const root = document.documentElement;
   const controlLabel = control.querySelector('.motion-toggle-label');
   const mirrored = art.querySelector('.mascot-mirror');
@@ -21,7 +21,7 @@ export function mountMotion({ hero, art, title, proof, control, selection }) {
   const bends = art.querySelectorAll('.arm animate');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const precisePointer = matchMedia('(pointer: fine) and (hover: hover)');
-  const visible = new Map([art, title, proof].map(element => [element, withinViewport(element)]));
+  const visible = new Map([art, title].map(element => [element, withinViewport(element)]));
   let preference = getMotionPreference();
   let actorPlaying;
   let started = false;
@@ -81,7 +81,6 @@ export function mountMotion({ hero, art, title, proof, control, selection }) {
     controlLabel.textContent = wanted ? 'Приостановить движение' : 'Включить движение';
     root.dataset.motion = allowed ? 'enabled' : 'paused';
     hero.dataset.actor = playActor ? 'running' : 'paused';
-    proof.dataset.diagramMotion = allowed && present && visible.get(proof) ? 'running' : 'paused';
     selection.setMotion({ active: allowed && present, visible: present && visible.get(title) });
 
     if (limited) {

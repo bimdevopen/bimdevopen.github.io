@@ -58,11 +58,9 @@ async function installer() {
 }
 
 export async function build() {
-  const [template, art, roomBefore, roomAfter, dl] = await Promise.all([
+  const [template, art, dl] = await Promise.all([
     readFile(join(source, 'index.html'), 'utf8'),
     readFile(join(source, 'hero.svg'), 'utf8'),
-    readFile(join(source, 'room-before.svg'), 'utf8'),
-    readFile(join(source, 'room-after.svg'), 'utf8'),
     installer()
   ]);
   const values = {
@@ -70,8 +68,6 @@ export async function build() {
     contacts: renderContacts(product),
     metrika: renderMetrika(product),
     'hero-art': art.trim(),
-    'room-before': roomBefore.trim(),
-    'room-after': roomAfter.trim(),
     'dl-version': escape(dl.version),
     'dl-url': checkedUrl(dl.url, ['https:'])
   };
@@ -84,7 +80,7 @@ export async function build() {
   await Promise.all([
     writeFile(join(dist, 'index.html'), page),
     cp(join(source, 'assets'), join(dist, 'assets'), { recursive: true }),
-    ...['theme.js', 'main.js', 'ifc-selection.js', 'motion.js', 'styles.css', 'downloads.js', 'downloads.json', '.nojekyll'].map(file =>
+    ...['theme.js', 'main.js', 'ifc-selection.js', 'motion.js', 'bench.js', 'styles.css', 'downloads.js', 'downloads.json', '.nojekyll'].map(file =>
       cp(join(source, file), join(dist, file)).catch(error => { if (file !== 'downloads.json') throw error; }))
   ]);
 }
