@@ -1,6 +1,6 @@
 import { mountIfcSelection } from './ifc-selection.js';
 import { mountMotion } from './motion.js';
-import { mountBench } from './bench.js';
+import { mountBench, mountMopMotion } from './bench.js';
 
 const root = document.documentElement;
 const theme = document.querySelector('.theme');
@@ -73,3 +73,5 @@ mountMotion({
 
 const bench = document.querySelector('[data-bench]');
 if (bench) mountBench(bench);
+const mop = document.querySelector('[data-mop]');
+if (mop) mountMopMotion(mop);

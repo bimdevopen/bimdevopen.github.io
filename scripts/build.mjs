@@ -46,11 +46,11 @@ function renderMetrika({ metrika }) {
 }
 
 // Актуальный установщик: из downloads.json, если его уже собрали, иначе ссылка на страницу релизов.
-async function installer() {
-  const fallback = { version: '', url: 'https://github.com/nikolaikrasilnikov/Coordinator-releases/releases/latest' };
+async function installer(key, repo) {
+  const fallback = { version: '', url: `https://github.com/${repo}/releases/latest` };
   try {
     const { products } = JSON.parse(await readFile(join(source, 'downloads.json'), 'utf8'));
-    const p = products.coordinator;
+    const p = products[key];
     return p?.available ? { version: p.version, url: p.url } : fallback;
   } catch {
     return fallback;
@@ -58,10 +58,12 @@ async function installer() {
 }
 
 export async function build() {
-  const [template, art, dl] = await Promise.all([
+  const [template, art, mopArt, dl, mop] = await Promise.all([
     readFile(join(source, 'index.html'), 'utf8'),
     readFile(join(source, 'hero.svg'), 'utf8'),
-    installer()
+    readFile(join(source, 'mop-room.svg'), 'utf8'),
+    installer('coordinator', 'nikolaikrasilnikov/Coordinator-releases'),
+    installer('admop', 'nikolaikrasilnikov/AdMOP-releases')
   ]);
   const values = {
     platform: escape(product.platform),
@@ -69,7 +71,10 @@ export async function build() {
     metrika: renderMetrika(product),
     'hero-art': art.trim(),
     'dl-version': escape(dl.version),
-    'dl-url': checkedUrl(dl.url, ['https:'])
+    'dl-url': checkedUrl(dl.url, ['https:']),
+    'mop-art': mopArt.trim(),
+    'mop-version': escape(mop.version),
+    'mop-url': checkedUrl(mop.url, ['https:'])
   };
   const page = template.replace(/{{([\w-]+)}}/g, (_, key) => {
     if (!Object.hasOwn(values, key)) throw new Error(`Неизвестное поле шаблона: ${key}`);

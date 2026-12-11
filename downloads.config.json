@@ -1,11 +1,17 @@
 {
-  "_comment": "Откуда сайт берёт установщик. На сайте только одна актуальная версия Coordinator. Скрипт scripts/update_downloads.py пишет site/downloads.json.",
+  "_comment": "Откуда сайт берёт установщики: актуальные версии Coordinator и плагина «Отделка МОП». Скрипт scripts/update_downloads.py пишет site/downloads.json.",
   "products": {
     "coordinator": {
       "title": "Coordinator",
       "repo": "nikolaikrasilnikov/Coordinator-releases",
       "release": "latest",
       "asset": "^Coordinator_.+_x64-setup\\.exe$"
+    },
+    "admop": {
+      "title": "Отделка МОП",
+      "repo": "nikolaikrasilnikov/AdMOP-releases",
+      "release": "latest",
+      "asset": "^AdMOP\\.exe$"
     }
   }
 }

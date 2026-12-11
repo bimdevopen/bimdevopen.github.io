@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Coordinator — бесплатная проверка IFC для ЦИМ АГР: IDS, дубликаты и ТЭП всего комплекта. Новая версия проверяет в 3 раза быстрее.">
-  <title>Coordinator — проверка IFC для ЦИМ АГР в 3 раза быстрее | bim/dev</title>
-  <meta property="og:title" content="Coordinator — проверка IFC в 3 раза быстрее">
-  <meta property="og:description" content="BIM-инструмент для ЦИМ АГР от bim/dev. Бесплатно для Windows.">
+  <meta name="description" content="Проверка ЦИМ за секунды: Coordinator проверяет IDS, дубликаты и ТЭП комплекта IFC в 5,5 раза быстрее. Плагин Revit «Отделка МОП». Бесплатно от bim/dev.">
+  <title>Проверка ЦИМ за секунды — Coordinator и Отделка МОП | bim/dev</title>
+  <meta property="og:title" content="Проверка ЦИМ за секунды — Coordinator">
+  <meta property="og:description" content="11 проверок комплекта IFC за 4,76 с. Плагин Revit «Отделка МОП». Бесплатно от bim/dev.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://bimdevopen.github.io/">
   <link rel="icon" href="assets/mascot.svg" type="image/svg+xml">
@@ -68,6 +68,7 @@
     <nav class="nav" aria-label="Основная навигация">
       <a href="#speed" data-ifc-select="Замер">Скорость</a>
       <a href="#features" data-ifc-select="Возможности">Возможности</a>
+      <a href="#mop" data-ifc-select="Отделка МОП">Отделка МОП</a>
       <a href="#contacts" data-ifc-select="Контакты">Контакты</a>
     </nav>
     <div class="header-actions">
@@ -82,9 +83,9 @@
   <main id="main" tabindex="-1">
     <section class="hero frame" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="hero-lead">Проверка IFC <svg class="icon lead-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></p>
+        <h1 id="hero-title" class="hero-claim">Проверка ЦИМ <span>за&nbsp;секунды</span></h1>
         <div class="hero-selection" data-ifc-select="IfcProject">
-          <h1 id="hero-title">Coordinator</h1>
+          <p class="hero-product">Coordinator</p>
           <div class="selection-box" aria-hidden="true">
             <span class="selection-tag">IfcProject</span>
             <span class="selection-handle"></span><span class="selection-handle"></span>
@@ -96,8 +97,6 @@
             </span>
           </div>
         </div>
-        <p class="hero-line">в&nbsp;3&nbsp;раза быстрее</p>
-        <p class="hero-caption">BIM-инструмент для ЦИМ&nbsp;АГР</p>
         <div class="hero-actions">
           <a class="button primary" href="#download" data-ifc-select="Загрузка"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Скачать бесплатно</a>
           <a class="button secondary" href="#speed" data-ifc-select="Замер"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Смотреть замер</a>
@@ -116,8 +115,8 @@
             </svg>
           </div>
           <div class="float-card float-notice" data-ifc-select="Полная проверка" data-ifc-follow>
-            <span class="float-label">ПОЛНАЯ ПРОВЕРКА</span>
-            <div class="float-notice-title"><svg class="icon"><use href="#i-check"/></svg><strong>8,6&nbsp;с<br>вместо 26,3</strong></div>
+            <span class="float-label">11 ПРОВЕРОК</span>
+            <div class="float-notice-title"><svg class="icon"><use href="#i-check"/></svg><strong>4,76&nbsp;с<br>вместо 26,3</strong></div>
             <span class="float-rule"></span>
           </div>
         </div>
@@ -134,32 +133,95 @@
     <section class="bench-zone" id="speed" aria-labelledby="speed-title">
       <div class="bench frame" data-bench>
         <div class="bench-head">
-          <h2 id="speed-title">Полная проверка <span>за&nbsp;8,6&nbsp;секунды</span></h2>
-          <p>Coordinator 0.3.4 проверяет тот же комплект IFC втрое быстрее прежней версии: 11&nbsp;проверок IDS, дубликатов и&nbsp;ТЭП.</p>
+          <h2 id="speed-title">11 проверок <span>за&nbsp;4,76&nbsp;секунды</span></h2>
+          <p>Coordinator 0.3.4 на&nbsp;ядре Rust проходит полный сквозной прогон комплекта в&nbsp;5,5&nbsp;раза быстрее прежней версии.</p>
         </div>
-        <div class="race" role="img" aria-label="Замер полной проверки одного комплекта IFC: версия 0.3.4 — 8,6 секунды, версия 0.3.3 — 26,3 секунды">
-          <div class="race-row race-new" data-race="8.55" style="--w: 32.5%">
+        <div class="race" role="img" aria-label="Полный сквозной прогон 11 проверок: версия 0.3.4 — 4,76 секунды, версия 0.3.3 — 26,3 секунды">
+          <div class="race-row race-new" data-race="4.76" style="--w: 18.1%">
             <span class="race-name">0.3.4</span>
             <span class="race-track"><span class="race-bar"></span></span>
-            <span class="race-time"><b data-race-time>8,6</b>&nbsp;с<svg class="icon race-done" aria-hidden="true"><use href="#i-check"/></svg></span>
+            <span class="race-time"><b data-race-time>4,76</b>&nbsp;с<svg class="icon race-done" aria-hidden="true"><use href="#i-check"/></svg></span>
           </div>
           <div class="race-row race-old" data-race="26.3" style="--w: 100%">
             <span class="race-name">0.3.3</span>
             <span class="race-track"><span class="race-bar"></span></span>
-            <span class="race-time"><b data-race-time>26,3</b>&nbsp;с</span>
+            <span class="race-time"><b data-race-time>26,30</b>&nbsp;с</span>
           </div>
           <div class="race-foot">
-            <p class="race-ratio"><b>3,1×</b> быстрее на&nbsp;том&nbsp;же&nbsp;комплекте</p>
+            <p class="race-ratio"><b>5,5×</b> быстрее, −81,9&nbsp;% времени</p>
             <button class="race-replay" type="button" data-race-replay hidden><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Повторить замер</button>
           </div>
         </div>
-        <ul class="bench-stats">
-          <li><span class="stat-value"><small>до</small> <b data-count="67">67</b>×</span><span class="stat-name">IDS-проверка</span><span class="stat-note">быстрее ifctester, результаты совпадают на&nbsp;всех спецификациях АГР</span></li>
-          <li><span class="stat-value"><small>до</small> <b data-count="35">35</b>×</span><span class="stat-name">Свойства модели</span><span class="stat-note">чтение и&nbsp;правка параметров без ожидания</span></li>
-          <li><span class="stat-value"><small>до</small> <b data-count="25">25</b>×</span><span class="stat-name">Поиск дубликатов</span><span class="stat-note">точное сравнение структуры элементов</span></li>
-          <li><span class="stat-value"><b data-count="16">16</b> <small>потоков</small></span><span class="stat-name">Расчёт ТЭП</span><span class="stat-note">помещения считаются параллельно на&nbsp;всех ядрах</span></li>
-        </ul>
-        <p class="bench-source">Замеры автора на&nbsp;реальном комплекте IFC. Время на&nbsp;анимации сжато.</p>
+        <div class="bench-table-wrap">
+          <table class="bench-table">
+            <caption>Замер по каждой проверке</caption>
+            <thead>
+              <tr>
+                <th scope="col">Проверка</th>
+                <th scope="col" class="bt-old">v0.3.3<span>прошлая</span></th>
+                <th scope="col" class="bt-new">v0.3.4<span>Rust + 3D</span></th>
+                <th scope="col" class="bt-x">Быстрее<span>ускорение</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="--i: 0">
+                <th scope="row"><b>Проверка IDS (АГР v10)</b><span>IFC 28 МБ · 14 спецификаций</span><span class="bt-was">было 4 182 мс</span></th>
+                <td class="bt-old">4 182 мс</td>
+                <td class="bt-new">63 мс</td>
+                <td class="bt-x"><b><span data-count="67">67</span>×</b><span>−98,5 %</span></td>
+              </tr>
+              <tr style="--i: 1">
+                <th scope="row"><b>Дашборд ТЭП (фильтр)</b><span>1 500 помещений · 800 замечаний</span><span class="bt-was">было 57 мс</span></th>
+                <td class="bt-old">57 мс</td>
+                <td class="bt-new">1,3 мс</td>
+                <td class="bt-x"><b><span data-count="45">45</span>×</b><span>−97,8 %</span></td>
+              </tr>
+              <tr style="--i: 2">
+                <th scope="row"><b>Редактор свойств (10×)</b><span>IFC 28 МБ · поиск и свойства</span><span class="bt-was">было 1 335 мс</span></th>
+                <td class="bt-old">1 335 мс</td>
+                <td class="bt-new">38 мс</td>
+                <td class="bt-x"><b><span data-count="35">35</span>×</b><span>−97,1 %</span></td>
+              </tr>
+              <tr style="--i: 3">
+                <th scope="row"><b>Дубликаты + HTML (28 МБ)</b><span>5 763 элемента</span><span class="bt-was">было 1 967 мс</span></th>
+                <td class="bt-old">1 967 мс</td>
+                <td class="bt-new">78 мс</td>
+                <td class="bt-x"><b><span data-count="25">25</span>×</b><span>−96,0 %</span></td>
+              </tr>
+              <tr style="--i: 4">
+                <th scope="row"><b>Проверка IDS (АР 01.12.26)</b><span>IFC 59 МБ · 27 спецификаций</span><span class="bt-was">было 11 034 мс</span></th>
+                <td class="bt-old">11 034 мс</td>
+                <td class="bt-new">592 мс</td>
+                <td class="bt-x"><b><span data-count="19">19</span>×</b><span>−94,6 %</span></td>
+              </tr>
+              <tr style="--i: 5">
+                <th scope="row"><b>Дубликаты + HTML (59 МБ)</b><span>13 874 элемента</span><span class="bt-was">было 3 937 мс</span></th>
+                <td class="bt-old">3 937 мс</td>
+                <td class="bt-new">326 мс</td>
+                <td class="bt-x"><b><span data-count="12">12</span>×</b><span>−91,7 %</span></td>
+              </tr>
+              <tr style="--i: 6">
+                <th scope="row"><b>ТЭП комплекта (повторный)</b><span>АР + ПС + БиО · 3 модели</span><span class="bt-was">было 3 471 мс</span></th>
+                <td class="bt-old">3 471 мс</td>
+                <td class="bt-new">702 мс</td>
+                <td class="bt-x"><b><span data-count="4,9">4,9</span>×</b><span>−79,8 %</span></td>
+              </tr>
+              <tr style="--i: 7">
+                <th scope="row"><b>Повторное 3D (кэш 87 МБ)</b><span>2 модели IFC</span><span class="bt-was">было 308 мс</span></th>
+                <td class="bt-old">308 мс</td>
+                <td class="bt-new">102 мс</td>
+                <td class="bt-x"><b><span data-count="3,0">3,0</span>×</b><span>−67,1 %</span></td>
+              </tr>
+              <tr style="--i: 8">
+                <th scope="row"><b>Выдача отчёта ИИ (5 стр.)</b><span>постраничное чтение ТЭП</span><span class="bt-was">было 1 821 мс</span></th>
+                <td class="bt-old">1 821 мс</td>
+                <td class="bt-new">27 мс</td>
+                <td class="bt-x"><b><span data-count="67">67</span>×</b><span>−98,5 %</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="bench-source">Замеры автора на&nbsp;реальных моделях ЦИМ АГР. Время на&nbsp;анимации гонки сжато.</p>
       </div>
     </section>
 
@@ -268,12 +330,45 @@
       </div>
     </section>
 
+    <section class="mop" id="mop" aria-labelledby="mop-title">
+      <div class="mop-inner frame">
+        <div class="mop-copy">
+          <p class="mop-kind">Плагин Revit</p>
+          <h2 id="mop-title" class="mop-title">Отделка<i>/</i>МОП</h2>
+          <p class="mop-lead">Пол, стены и&nbsp;потолок —<br> за&nbsp;один запуск.</p>
+          <ul class="mop-facts">
+            <li><b>Revit 2021–2026</b><span>один установщик для всех версий</span></li>
+            <li><b>МССК 5.1</b><span>коды и наименования МОП по классификатору 2026</span></li>
+            <li><b>Автообновление</b><span>новая версия ставится сама, даже при открытом Revit</span></li>
+          </ul>
+          <a class="button primary" href="{{mop-url}}" data-dl="admop"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Скачать плагин</a>
+        </div>
+        <figure class="mop-figure" data-mop>
+          {{mop-art}}
+        </figure>
+      </div>
+    </section>
+
     <section class="download" id="download" aria-labelledby="download-title">
       <div class="frame">
-        <div class="release">
-          <img class="release-icon" src="assets/mascot.svg" alt="" width="58" height="58">
-          <h2 id="download-title">Coordinator <span>v<span data-dl-text="coordinator.version">{{dl-version}}</span></span></h2>
-          <a class="button primary" href="{{dl-url}}" data-dl="coordinator"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Скачать</a>
+        <h2 id="download-title" class="download-title">Скачать</h2>
+        <div class="release-list">
+          <div class="release">
+            <img class="release-icon" src="assets/mascot.svg" alt="" width="58" height="58">
+            <div class="release-name">
+              <h3>Coordinator <span>v<span data-dl-text="coordinator.version">{{dl-version}}</span></span></h3>
+              <p>Проверка IFC · {{platform}}</p>
+            </div>
+            <a class="button primary" href="{{dl-url}}" data-dl="coordinator"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Скачать</a>
+          </div>
+          <div class="release">
+            <span class="release-icon release-mop" aria-hidden="true">/</span>
+            <div class="release-name">
+              <h3>Отделка МОП <span>v<span data-dl-text="admop.version">{{mop-version}}</span></span></h3>
+              <p>Плагин · Revit 2021–2026</p>
+            </div>
+            <a class="button primary" href="{{mop-url}}" data-dl="admop"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Скачать</a>
+          </div>
         </div>
       </div>
     </section>

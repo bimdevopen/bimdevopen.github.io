@@ -1,6 +1,6 @@
 # Сайт bim/dev
 
-Статический сайт bim/dev с одной актуальной версией Coordinator.
+Статический сайт bim/dev с актуальными установщиками Coordinator и плагина Revit «Отделка МОП».
 
 - **Адрес:** https://bimdevopen.github.io/ — GitHub Pages, организация `bimdevopen`.
 - **Дизайн:** вёрстка из [VladChok/bimdev-website](https://github.com/VladChok/bimdev-website) с правками владельца.
@@ -15,7 +15,8 @@ site/                     ← исходники страницы
   hero.svg                ← маскот в каске
   product.mjs             ← платформа и контакты (Telegram)
   downloads.js            ← в браузере подставляет свежую версию из GitHub
-  bench.js                ← анимированный замер скорости (блок «Скорость»)
+  bench.js                ← анимации замера скорости и раздела «Отделка МОП»
+  mop-room.svg            ← изометрия МОП (рисует tools/mop_room.py)
   assets/                 ← шрифты, каска, скриншоты
 scripts/update_downloads.py ← пишет site/downloads.json из GitHub Releases
 scripts/build.mjs         ← собирает dist/ (версия и ссылка — из downloads.json)
@@ -33,4 +34,8 @@ scripts/preview.mjs       ← локальный просмотр: npm run previ
 
 ## Замер скорости
 
-Блок сразу под первым экраном. Цифры — из журнала изменений Coordinator 0.3.4: полная проверка комплекта (11 проверок) 26,3 с в 0.3.3 и 8,55 с в 0.3.4; IDS до 67× быстрее ifctester, свойства до 35×, дубликаты до 25×, ТЭП до 16 потоков. В HTML стоит итог замера (без JavaScript и при «уменьшить движение»); `site/bench.js` проигрывает гонку, когда блок попадает в экран. Новые замеры — поменять `data-race` у строк и `data-count` у карточек в `site/index.html`.
+Блок сразу под первым экраном: гонка полного прогона (11 проверок, 26,30 с в 0.3.3 → 4,76 с в 0.3.4) и таблица по каждой проверке — те же цифры, что в бенчмарке для Telegram. В HTML стоит итог (без JavaScript и при «уменьшить движение»); `site/bench.js` проигрывает гонку и выводит строки таблицы, когда блок попадает в экран. Новые замеры — поменять `data-race` у строк гонки и значения в таблице `site/index.html`.
+
+## Отделка МОП
+
+Плагин Revit, установщик `AdMOP.exe` из `nikolaikrasilnikov/AdMOP-releases` (продукт `admop` в `downloads.config.json`, кнопки `data-dl="admop"`). Изометрия раздела — `site/mop-room.svg`, её рисует `python tools/mop_room.py`; слои пол/стены/потолок анимирует `styles.css`.

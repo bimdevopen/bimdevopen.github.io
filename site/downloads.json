@@ -1,20 +1,36 @@
 {
-  "generated_at": "2026-12-02T09:08:37+00:00",
+  "generated_at": "2026-12-11T09:50:45+00:00",
   "products": {
     "coordinator": {
       "title": "Coordinator",
       "available": true,
-      "version": "0.3.3",
-      "tag": "v0.3.3",
-      "published_at": "2026-12-02T08:29:44Z",
-      "file": "Coordinator_0.3.3_x64-setup.exe",
-      "url": "https://github.com/nikolaikrasilnikov/Coordinator-releases/releases/download/v0.3.3/Coordinator_0.3.3_x64-setup.exe",
-      "size": 148907765,
-      "sha256": "c046adfea252acdec11ede3fa233006da6588e1169ce1c1979eb1458af9fc2aa",
-      "release_url": "https://github.com/nikolaikrasilnikov/Coordinator-releases/releases/tag/v0.3.3",
+      "version": "0.3.4",
+      "tag": "v0.3.4",
+      "published_at": "2026-12-11T09:32:12Z",
+      "file": "Coordinator_0.3.4_x64-setup.exe",
+      "url": "https://github.com/nikolaikrasilnikov/Coordinator-releases/releases/download/v0.3.4/Coordinator_0.3.4_x64-setup.exe",
+      "size": 125957800,
+      "sha256": "0922c725cf4c3f5f57a92579ba2a13762d7937aba81a1d742ba6b3a13b2a873e",
+      "release_url": "https://github.com/nikolaikrasilnikov/Coordinator-releases/releases/tag/v0.3.4",
       "live": {
         "repo": "nikolaikrasilnikov/Coordinator-releases",
         "asset": "^Coordinator_.+_x64-setup\\.exe$"
+      }
+    },
+    "admop": {
+      "title": "Отделка МОП",
+      "available": true,
+      "version": "1.3.0",
+      "tag": "v1.3.0",
+      "published_at": "2026-12-11T09:31:19Z",
+      "file": "AdMOP.exe",
+      "url": "https://github.com/nikolaikrasilnikov/AdMOP-releases/releases/download/v1.3.0/AdMOP.exe",
+      "size": 2659840,
+      "sha256": "063062424c3053a94d4cf4cd2c8173737d3f3de2f8da46150dbd114b30a2b63a",
+      "release_url": "https://github.com/nikolaikrasilnikov/AdMOP-releases/releases/tag/v1.3.0",
+      "live": {
+        "repo": "nikolaikrasilnikov/AdMOP-releases",
+        "asset": "^AdMOP\\.exe$"
       }
     }
   }
