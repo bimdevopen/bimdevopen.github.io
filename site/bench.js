@@ -74,50 +74,59 @@ function mountRace(race) {
   replay.addEventListener('click', play);
 }
 
-// Каждая строка таблицы появляется, когда до неё доходит прокрутка: строка
-// проявляется из размытия, полоса «время 0.3.3» сжимается до доли 0.3.4,
-// множитель отсчитывается от 1×. Строки, вошедшие в экран вместе, идут лесенкой.
-function countUp(node, delay) {
-  const places = decimals(node.dataset.count);
-  const to = Number(node.dataset.count.replace(',', '.'));
-  const fmt = new Intl.NumberFormat('ru-RU', { minimumFractionDigits: places, maximumFractionDigits: places });
-  node.textContent = fmt.format(1);
-  let start;
-  const step = now => {
-    start ??= now + delay;
-    const share = Math.max(0, Math.min(1, (now - start) / 1300));
-    node.textContent = fmt.format(1 + (to - 1) * (1 - Math.pow(1 - share, 4)));
-    if (share < 1) requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
+// Строка таблицы появляется, когда до неё доходит прокрутка, в три шага:
+// 1) видно время v0.3.3; 2) в колонке v0.3.4 стоит то же число и уменьшается
+// до нового времени; 3) справа проступает зелёный процент экономии.
+// Строки, вошедшие в экран вместе, идут лесенкой.
+const OLD_PAUSE = 550;   // сколько видно только v0.3.3, мс
+const SHRINK = 1300;     // сколько число уменьшается, мс
+
+function formatMs(value, places) {
+  const digits = value < 10 ? places : 0;
+  return new Intl.NumberFormat('ru-RU', { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value) + ' мс';
+}
+
+function playRow(row, delay) {
+  const cell = row.querySelector('.bt-new');
+  const final = cell.textContent;
+  const to = Number(final.replace(/[^\d,]/g, '').replace(',', '.'));
+  const from = Number(cell.dataset.from);
+  const places = decimals(final.replace(/[^\d,]/g, ''));
+  cell.textContent = formatMs(from, places);
+  row.style.setProperty('--d', `${delay}ms`);
+  row.dataset.step = 'old';
+  setTimeout(() => {
+    row.dataset.step = 'new';
+    let start;
+    const step = now => {
+      start ??= now;
+      const share = Math.min(1, (now - start) / SHRINK);
+      const eased = 1 - Math.pow(1 - share, 3);
+      cell.textContent = share < 1 ? formatMs(from + (to - from) * eased, places) : final;
+      if (share < 1) requestAnimationFrame(step);
+      else row.dataset.step = 'save';
+    };
+    requestAnimationFrame(step);
+  }, delay + OLD_PAUSE);
 }
 
 function mountTable(table) {
   const rows = [...table.tBodies[0].rows];
   table.dataset.anim = 'ready';
-  for (const row of rows) row.querySelector('[data-count]').textContent = '1';
   const seen = new IntersectionObserver(entries => {
     const entering = entries.filter(entry => entry.isIntersecting).map(entry => entry.target);
     entering.sort((a, b) => a.rowIndex - b.rowIndex).forEach((row, k) => {
       seen.unobserve(row);
-      const delay = Math.min(k, 5) * 90;
-      row.style.setProperty('--d', `${delay}ms`);
-      row.setAttribute('data-shown', '');
-      countUp(row.querySelector('[data-count]'), delay + 300);
+      playRow(row, Math.min(k, 5) * 140);
     });
-  }, { rootMargin: '0px 0px -12% 0px', threshold: .35 });
+  }, { rootMargin: '0px 0px -10% 0px', threshold: .4 });
   for (const row of rows) seen.observe(row);
 }
 
+// Изометрия МОП собирается один раз, как только раздел показался: пол, стены, потолок.
 function mountMop(figure) {
-  const sync = visible => { figure.dataset.mopMotion = visible && !document.hidden ? 'running' : 'paused'; };
-  let visible = false;
-  new IntersectionObserver(entries => {
-    visible = entries.some(entry => entry.isIntersecting);
-    sync(visible);
-  }, { threshold: .25 }).observe(figure);
-  document.addEventListener('visibilitychange', () => sync(visible));
-  sync(false);
+  figure.dataset.mop = 'ready';
+  onceVisible(figure, .12, () => { figure.dataset.mop = 'shown'; });
 }
 
 export function mountBench(root) {
